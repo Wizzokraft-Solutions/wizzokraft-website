@@ -1,0 +1,8 @@
+# Only the website itself goes to GitHub. Everything else stays on this computer,
+# above all supabase-setup, which holds the private results link.
+/*
+!/.gitignore
+!/.gitattributes
+!/wizzokraft-website/
+.env*
+*.log

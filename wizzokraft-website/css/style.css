@@ -1,0 +1,528 @@
+    /* =========================================================================
+       THE WIZZOKRAFT UNIVERSE — STRICT 5-COLOR DESIGN SYSTEM
+       Cream #FAF9F3 | Green #7FAD3D | Yellow #FFD522 | Charcoal #343536 | Sage #EDF3E2
+    ========================================================================== */
+    :root {
+      --cream: #FAF9F3;
+      --green: #7FAD3D;
+      --yellow: #FFD522;
+      --charcoal: #343536;
+      --sage: #EDF3E2;
+      --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --smooth: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    html, body {
+      background-color: var(--cream);
+      color: var(--charcoal);
+      overflow-x: clip; /* "hidden" here would stop the sticky header from sticking */
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    /* Tactile archival paper-grain texture overlay */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 8800;
+      opacity: 0.032;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    /* =========================================================================
+       1. MAX MILKIN-INSPIRED ORBITING SPIRAL PRELOADER
+    ========================================================================== */
+    #preloader {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    #preloader .curtain-top,
+    #preloader .curtain-bottom {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 50.6%;
+      background-color: var(--cream);
+      transition: transform 0.72s var(--smooth);
+    }
+    #preloader .curtain-top { top: 0; border-bottom: 1.5px solid rgba(52, 53, 54, 0.14); }
+    #preloader .curtain-bottom { bottom: 0; border-top: 1.5px solid rgba(52, 53, 54, 0.14); }
+    #preloader.is-parting { pointer-events: none; }
+    #preloader.is-parting .curtain-top { transform: translateY(-102%); }
+    #preloader.is-parting .curtain-bottom { transform: translateY(102%); }
+    #preloader.is-parting .preloader-core {
+      opacity: 0;
+      transform: scale(1.18);
+      transition: opacity 0.35s ease, transform 0.45s var(--smooth);
+    }
+    #preloader.is-done { display: none; }
+
+    @keyframes orbitSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes spiralPulse {
+      0%, 100% { transform: scale(1) rotate(0deg); }
+      50% { transform: scale(1.06) rotate(12deg); }
+    }
+    .orbit-text-ring {
+      transform-origin: center;
+      animation: orbitSpin 11s linear infinite;
+    }
+    .preloader-spiral-pulse {
+      animation: spiralPulse 1.8s ease-in-out infinite;
+    }
+
+    /* =========================================================================
+       2. TRIONN-STYLE ROLLING TEXT HOVER & FULL-SCREEN SPLIT MENU OVERLAY
+    ========================================================================== */
+    .roll-text-wrap {
+      display: inline-block;
+      overflow: hidden;
+      position: relative;
+      vertical-align: middle;
+      line-height: 1.15;
+    }
+    .roll-text-inner {
+      display: block;
+      transition: transform 0.38s var(--smooth);
+    }
+    .roll-text-wrap::after {
+      content: attr(data-text);
+      position: absolute;
+      left: 0;
+      top: 100%;
+      width: 100%;
+      transition: transform 0.38s var(--smooth);
+    }
+    .roll-trigger:hover .roll-text-inner,
+    .roll-trigger:focus-visible .roll-text-inner,
+    .roll-trigger:hover .roll-text-wrap::after,
+    .roll-trigger:focus-visible .roll-text-wrap::after {
+      transform: translateY(-100%);
+    }
+
+    #trionnMenuOverlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9400;
+      background-color: var(--charcoal);
+      color: var(--cream);
+      clip-path: circle(0% at calc(100% - 48px) 40px);
+      pointer-events: none;
+      transition: clip-path 0.7s var(--smooth);
+      overflow-y: auto;
+    }
+    #trionnMenuOverlay.is-open {
+      clip-path: circle(155% at calc(100% - 48px) 40px);
+      pointer-events: auto;
+    }
+    .menu-link-item {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.45s var(--smooth), transform 0.45s var(--spring), color 0.2s ease;
+    }
+    #trionnMenuOverlay.is-open .menu-link-item {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* =========================================================================
+       3. HERO SPIRAL DIORAMA, STAY-IN-MOTION PILLS & SCROLL MOUSE DOODLE
+    ========================================================================== */
+    @keyframes ringCW {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes ringCCW {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+    .hero-ring-1 { transform-origin: 220px 220px; animation: ringCW 28s linear infinite; }
+    .hero-ring-2 { transform-origin: 235px 206px; animation: ringCCW 20s linear infinite; }
+    .hero-ring-3 { transform-origin: 212px 228px; animation: ringCW 15s linear infinite; }
+    .hero-ring-4 { transform-origin: 228px 208px; animation: ringCCW 11s linear infinite; }
+    .hero-ring-5 { transform-origin: 218px 218px; animation: ringCW 8s linear infinite; }
+
+    /* Family-inspired stay-in-motion pills */
+    @keyframes driftA {
+      0%, 100% { transform: translateY(0px) rotate(-1.2deg); }
+      50% { transform: translateY(-7px) rotate(1.2deg); }
+    }
+    @keyframes driftB {
+      0%, 100% { transform: translateY(0px) rotate(1.2deg); }
+      50% { transform: translateY(-9px) rotate(-1.4deg); }
+    }
+    .pill-drift-1 { animation: driftA 4.4s ease-in-out infinite; }
+    .pill-drift-2 { animation: driftB 5.1s ease-in-out infinite 0.5s; }
+    .pill-drift-3 { animation: driftA 4.8s ease-in-out infinite 1.0s; }
+
+    /* Money in Check hand-drawn scroll mouse doodle */
+    @keyframes scrollWheelBob {
+      0%, 100% { transform: translateY(0px); opacity: 1; }
+      60% { transform: translateY(7px); opacity: 0.35; }
+    }
+    .scroll-wheel-dot {
+      animation: scrollWheelBob 1.7s ease-in-out infinite;
+    }
+
+    /* Shatter Box Headline Frame */
+    .broken-box-word {
+      position: relative;
+      display: inline-block;
+      padding: 0.12rem 0.6rem;
+      border: 2.5px dashed var(--charcoal);
+      border-radius: 0.85rem;
+      background-color: var(--yellow);
+      transition: transform 0.55s var(--spring), border-color 0.3s ease;
+    }
+    .broken-box-word.is-shattered {
+      border-color: transparent;
+      transform: rotate(-2deg) scale(1.04);
+    }
+    .box-pin {
+      position: absolute;
+      width: 9px;
+      height: 9px;
+      background: var(--green);
+      border: 2px solid var(--charcoal);
+      border-radius: 2px;
+      transition: transform 0.65s var(--spring), opacity 0.4s ease;
+    }
+    .box-pin.tl { top: -5px; left: -5px; }
+    .box-pin.tr { top: -5px; right: -5px; }
+    .box-pin.bl { bottom: -5px; left: -5px; }
+    .box-pin.br { bottom: -5px; right: -5px; }
+    .broken-box-word.is-shattered .box-pin.tl { transform: translate(-24px, -22px) rotate(-42deg); }
+    .broken-box-word.is-shattered .box-pin.tr { transform: translate(24px, -20px) rotate(48deg); background: var(--yellow); }
+    .broken-box-word.is-shattered .box-pin.bl { transform: translate(-22px, 22px) rotate(36deg); background: var(--yellow); }
+    .broken-box-word.is-shattered .box-pin.br { transform: translate(26px, 20px) rotate(-52deg); }
+
+    /* =========================================================================
+       4. TACTILE EDITORIAL CARDS, 3D TILT + SPECULAR GLINT & DOSSIER TABS
+    ========================================================================== */
+    .tactile-card {
+      border: 2px solid var(--charcoal);
+      box-shadow: 5px 5px 0px var(--charcoal);
+      transition: transform 0.25s var(--spring), box-shadow 0.25s var(--spring), background-color 0.2s ease;
+    }
+    .tactile-card:hover {
+      box-shadow: 8px 8px 0px var(--charcoal);
+    }
+    .tactile-card-dark {
+      border: 2px solid var(--cream);
+      box-shadow: 5px 5px 0px var(--yellow);
+      transition: transform 0.25s var(--spring), box-shadow 0.25s var(--spring);
+    }
+    .tactile-card-dark:hover {
+      box-shadow: 8px 8px 0px var(--green);
+    }
+
+    .tactile-btn {
+      border: 2px solid var(--charcoal);
+      box-shadow: 4px 4px 0px var(--charcoal);
+      transition: transform 0.18s var(--spring), box-shadow 0.18s var(--spring), background-color 0.18s ease, color 0.18s ease;
+      cursor: pointer;
+    }
+    .tactile-btn:hover {
+      box-shadow: 6px 6px 0px var(--charcoal);
+    }
+    .tactile-btn:active {
+      transform: translate(3px, 3px) !important;
+      box-shadow: 1px 1px 0px var(--charcoal);
+    }
+
+    /* 3D Perspective Tilt + Specular Glint (Agent Card) */
+    .tilt-card {
+      position: relative;
+      transform-style: preserve-3d;
+      will-change: transform;
+      overflow: hidden;
+    }
+    .tilt-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      background: radial-gradient(
+        circle 250px at var(--mx, 50%) var(--my, 50%),
+        rgba(255, 213, 34, 0.26),
+        rgba(250, 249, 243, 0.14) 45%,
+        transparent 75%
+      );
+      z-index: 2;
+    }
+    .tilt-card:hover::after { opacity: 1; }
+
+    /* Stamp Slam */
+    @keyframes stampSlam {
+      0% { transform: scale(1.36) rotate(-5deg); opacity: 0; }
+      65% { transform: scale(0.96) rotate(1.5deg); opacity: 1; }
+      100% { transform: scale(1) rotate(-1deg); opacity: 1; }
+    }
+    .stamp-slam { animation: stampSlam 0.44s var(--spring) forwards; }
+
+    /* Scroll Reveal */
+    .reveal-el {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.65s var(--smooth), transform 0.65s var(--spring);
+    }
+    .reveal-el.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Sector Scatter Pill */
+    .sector-pill {
+      transition: transform 0.62s var(--spring), background-color 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    /* =========================================================================
+       5. 8 FPS STOP-MOTION RHYTHM MODE (USER TOGGLEABLE)
+    ========================================================================== */
+    body.mode-8fps .hero-ring-1 { animation-timing-function: steps(24) !important; }
+    body.mode-8fps .hero-ring-2 { animation-timing-function: steps(18) !important; }
+    body.mode-8fps .hero-ring-3 { animation-timing-function: steps(14) !important; }
+    body.mode-8fps .hero-ring-4 { animation-timing-function: steps(12) !important; }
+    body.mode-8fps .hero-ring-5 { animation-timing-function: steps(8) !important; }
+    body.mode-8fps .pill-drift-1,
+    body.mode-8fps .pill-drift-2,
+    body.mode-8fps .pill-drift-3,
+    body.mode-8fps .orbit-text-ring,
+    body.mode-8fps .scroll-wheel-dot {
+      animation-timing-function: steps(6) !important;
+    }
+    body.mode-8fps .reveal-el,
+    body.mode-8fps .tactile-card,
+    body.mode-8fps .tactile-btn,
+    body.mode-8fps .sector-pill {
+      transition-timing-function: steps(4) !important;
+    }
+
+    /* Reduced Motion Accessibility */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.08s !important;
+      }
+    }
+  
+/* Approved Option 1 — spacious editorial refinement */
+main > section:not(#home):not(#marqueeSection){padding-block:clamp(76px,10vw,160px)}
+main > section > div.max-w-7xl{padding-inline:clamp(24px,4.5vw,72px)}
+#home{padding-top:clamp(32px,5vw,72px);padding-bottom:clamp(80px,9vw,136px);min-height:calc(90svh - 80px);display:flex;flex-direction:column;justify-content:center;position:relative}
+#home > div.relative{width:100%}
+#home h1{font-size:clamp(2rem,4.15vw,3.55rem);line-height:1.12;letter-spacing:-.035em}
+#home .brand-tagline{font-size:clamp(.78rem,1.1vw,.95rem);letter-spacing:.035em;line-height:1.6;margin-top:1.75rem}
+#home .grid{gap:clamp(30px,4vw,64px)}
+#home .pill-drift-1,#home .pill-drift-2,#home .pill-drift-3{animation:none;box-shadow:none}
+#home .quiet-hero-stamp{position:static;transform:none;box-shadow:none;border:0;background:transparent;padding:0;max-width:100%;text-align:center}
+#heroSpiralStage{display:flex;flex-direction:column;gap:14px;aspect-ratio:1;max-width:410px}
+#heroSpiralStage .hero-original{position:absolute;inset:0;width:100%;height:100%;z-index:1}
+#heroSpiralBadge{margin-bottom:auto}
+#heroSpiralCaption{margin-top:auto}
+#heroCanvas{opacity:.18}
+.brand-curves{position:absolute;bottom:0;left:0;width:100%;height:clamp(40px,7vw,105px);pointer-events:none}
+#home .broken-box-word{border-style:solid;border-radius:6px}
+#home .box-pin{opacity:0}#home .is-shattered .box-pin{opacity:1}
+#home .broken-box-word.is-shattered{border-color:transparent}
+main .tactile-card{padding:clamp(24px,3vw,44px)}
+main p{line-height:1.72}
+main .grid.gap-7{gap:clamp(24px,3vw,44px)}
+main .reveal-el{transition-duration:.75s}
+.official-footer-logo{display:inline-block;background:var(--cream);padding:12px 16px;border-radius:8px}
+.official-emblem{object-fit:contain;background:transparent}
+@media(min-width:1024px){#home .grid{grid-template-columns:repeat(12,minmax(0,1fr))}#home .grid > div:first-child{grid-column:span 7}#home .grid > div:nth-child(2){grid-column:span 5}}
+@media(max-width:640px){#home{min-height:auto}#home .grid{gap:70px}#home .quiet-hero-stamp{font-size:10px}#heroSpiralStage{max-width:340px}main > section:not(#home):not(#marqueeSection){padding-block:76px}}
+@media(prefers-reduced-motion:reduce){.official-emblem{animation:none!important}}
+.wk-disclosure{margin:1rem 0;border:1.5px solid #343536;border-radius:12px;background:#FAF9F3;color:#343536}.wk-disclosure summary{padding:1rem;cursor:pointer;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:1rem}.wk-disclosure summary::after{content:'+';font-family:Space Mono,monospace}.wk-disclosure[open]>summary::after{content:'−'}.wk-disclosure[open]>summary{background:#EDF3E2;border-radius:10px 10px 0 0}.wk-detail{padding:.85rem 1rem 1rem;line-height:1.75}.wk-universe{padding:clamp(64px,9vw,144px) 0;background:#FAF9F3;color:#343536;border-top:2px solid #343536;overflow:hidden}.wk-row{overflow:hidden;margin:24px 0}.wk-track{display:flex;width:max-content;animation:wk-scroll 65s linear infinite}.wk-row:first-of-type .wk-track{animation-direction:reverse}.wk-group{display:flex;gap:32px;padding-right:32px}.wk-logo{width:190px;height:126px;display:flex;align-items:center;justify-content:center;flex:none;border:1px solid #34353622;border-radius:12px;background:#FAF9F3;padding:16px}.wk-logo img{width:100%;height:100%;object-fit:contain}.wk-universe[data-paused=true] .wk-track,.wk-row:hover .wk-track,.wk-row:focus-within .wk-track{animation-play-state:paused}@keyframes wk-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}@media(prefers-reduced-motion:reduce){.wk-track{animation:none!important}.wk-row{overflow-x:auto}.wk-group[aria-hidden=true]{display:none}}.wk-team-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px}.wk-team-card{padding:40px;border:2px solid #343536;border-radius:20px;background:#EDF3E2;min-height:220px}@media(max-width:640px){.wk-team-grid{grid-template-columns:1fr}.wk-logo{width:150px;height:100px}.wk-group{gap:20px;padding-right:20px}}
+#brand-universe .wk-row .wk-track{animation-direction:normal}#brand-universe .wk-row:nth-child(2) .wk-track{animation-direction:reverse}
+
+/* Multi-page additions */
+html{scroll-padding-top:82px} /* keeps section tops clear of the sticky header */
+.skip-preloader #preloader{display:none}
+.menu-link-item.menu-nav-link[aria-current="page"]{color:var(--yellow)}
+#explore .explore-title{font-size:clamp(.875rem,4.4vw,1.5rem);line-height:1.3}
+.tactile-card:hover{background-color:var(--sage)}
+
+/* =========================================================================
+   LAYOUT SYSTEM — one set of margins, spacing, headings and boxes
+   ========================================================================= */
+:root{--gutter:clamp(20px,4.5vw,72px);--space:clamp(56px,6.4vw,96px);--gap:clamp(18px,1.9vw,26px);--pad:clamp(22px,2.3vw,32px)}
+
+/* Header, content and footer share the same left and right edges */
+header > div.max-w-7xl,footer > div.max-w-7xl,main > section > div.max-w-7xl,#trionnMenuOverlay > div.max-w-7xl{padding-inline:var(--gutter)}
+main > section:not(#home):not(#marqueeSection){padding-block:var(--space)}
+main > section:not(#home):not(#marqueeSection){border-top:0;border-bottom:2px dashed rgba(52,53,54,.2)}
+main > section:last-child:not(#home){border-bottom:0}
+main .grid.gap-7,main .grid.gap-8{gap:var(--gap)}
+main .grid.gap-10{gap:clamp(28px,3vw,44px)}
+
+/* Section headings */
+.section-badge{display:inline-block;font:700 12px/1.4 'Space Mono',monospace;background:var(--yellow);color:var(--charcoal);border:2px solid var(--charcoal);border-radius:8px;padding:6px 13px;margin-bottom:20px;box-shadow:3px 3px 0 var(--charcoal);transform:rotate(-1.5deg)}
+main .section-title{font-size:clamp(1.05rem,5.4vw,2.6rem);line-height:1.12;letter-spacing:-.02em;text-wrap:balance;max-width:24ch}
+main .section-title::after{content:"";display:block;width:132px;height:16px;margin-top:16px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 132 16' fill='none' stroke-linecap='round'%3E%3Cpath d='M2 9C24 1 42 3 64 8s42 5 66-4' stroke='%237FAD3D' stroke-width='2.5'/%3E%3Cpath d='M2 14C24 6 42 8 64 13s42 3 66-4' stroke='%23FFD522' stroke-width='2.5'/%3E%3C/svg%3E") no-repeat}
+.section-head{margin-bottom:clamp(28px,3vw,42px)}
+#team .section-title{margin-bottom:clamp(28px,3vw,42px);max-width:none}
+.head-split{display:grid;gap:18px}
+.head-aside{max-width:46ch;font-size:1.05rem}
+@media(min-width:1024px){.head-split{grid-template-columns:1.15fr 1fr;align-items:end;gap:48px}}
+
+/* Boxes */
+main .tactile-card{padding:var(--pad);border-radius:20px}
+main article.tactile-card.rounded-tl-none{border-top-left-radius:0}
+main .tactile-card h3{text-wrap:balance}
+main .card-title{font-size:clamp(1rem,1.35vw,1.2rem);line-height:1.35}
+main p{text-wrap:pretty}
+.wk-disclosure{margin:.65rem 0}
+.wk-disclosure summary{padding:.8rem 1rem}
+#ceo .tactile-card p{max-width:68ch}
+
+/* Home */
+#home{padding-top:clamp(22px,2.4vw,34px);padding-bottom:clamp(64px,7vw,104px);min-height:0}
+#home > div > div:first-child{margin-bottom:clamp(20px,2.4vw,34px);padding-bottom:16px}
+#home h1{font-size:clamp(1.55rem,3.5vw,3rem);line-height:1.16;text-wrap:balance}
+#home .brand-tagline{margin-top:1.1rem}
+#home .space-y-6 > :not([hidden]) ~ :not([hidden]){margin-top:1.15rem}
+#heroSpiralStage{max-width:400px;margin-inline:auto}
+#heroSpiralStage .hero-original{inset:32px;width:calc(100% - 64px);height:calc(100% - 64px)}
+
+/* Home emblem: slow continuous turn with a gentle breath. Uses the separate
+   rotate/scale properties so the mouse parallax (transform) still works. */
+@keyframes emblemTurn{to{rotate:360deg}}
+@keyframes emblemBreathe{0%,100%{scale:1}50%{scale:1.035}}
+#heroSpiralSvg{animation:emblemTurn 16s linear infinite,emblemBreathe 6s ease-in-out infinite}
+body.mode-8fps #heroSpiralSvg{animation-timing-function:steps(64),steps(12)}
+
+/* Team profiles */
+.wk-team-grid{grid-template-columns:1fr;gap:var(--gap)}
+.wk-team-card{padding:var(--pad);min-height:0;box-shadow:5px 5px 0 var(--charcoal);display:grid;gap:22px var(--gap)}
+.team-photo{position:relative;width:128px;height:148px;margin:8px 0 20px;display:flex;align-items:center;justify-content:center;font-size:2rem;background:var(--cream);border:2px solid var(--charcoal);border-radius:14px;transform:rotate(-2deg)}
+.team-photo::before{content:"";position:absolute;top:-11px;left:50%;width:58px;height:19px;margin-left:-29px;background:rgba(255,213,34,.88);border:1px solid var(--charcoal);transform:rotate(3deg)}
+.team-photo.has-photo{width:216px;height:270px;margin-bottom:24px}
+.team-photo img{width:100%;height:100%;object-fit:cover;border-radius:11px}
+.team-copy p{margin-bottom:1rem;break-inside:avoid}
+.team-copy p:last-child{margin-bottom:0}
+.team-more{display:grid;gap:12px;align-items:start}
+.team-more .wk-disclosure{margin:0}
+@media(min-width:1024px){
+  .wk-team-card{grid-template-columns:240px 1fr}
+  .team-copy{columns:2;column-gap:36px}
+  .team-more{grid-column:2;grid-template-columns:repeat(3,1fr)}
+}
+
+/* Contact */
+@media(min-width:1024px){#trionnInquiryForm{height:100%;display:flex;flex-direction:column}#trionnInquiryForm > div:nth-of-type(3){flex:1;display:flex;flex-direction:column}#inqBrief{flex:1}}
+
+
+/* Brand logos: white logo backgrounds blend into the box */
+#brand-universe .wk-logo{border:1.5px solid rgba(52,53,54,.28);border-radius:16px}
+#brand-universe .wk-logo img{mix-blend-mode:multiply}
+#brand-universe .wk-row{position:relative;z-index:31;margin:18px 0}
+#brand-universe{border-top:0}
+#brand-universe > div:first-child{margin-bottom:32px}
+main svg[aria-hidden]{overflow:visible}
+
+/* Footer and menu */
+footer{padding-block:clamp(40px,4.4vw,60px)}
+footer > .space-y-10 > :not([hidden]) ~ :not([hidden]){margin-top:28px}
+.footer-statement{font-size:clamp(1.15rem,2.5vw,2rem);line-height:1.2;text-wrap:balance}
+#trionnMenuOverlay nav{gap:clamp(12px,2vh,20px)}
+#trionnMenuOverlay nav a.menu-link-item{font-size:clamp(1.7rem,min(4vw,6.4vh),3.1rem);line-height:1.15}
+@media(max-width:640px){
+  main > section:not(#home):not(#marqueeSection){padding-block:var(--space)}
+  #home .grid{gap:34px}
+  #heroSpiralStage{max-width:290px}
+}
+
+main .section-title::after{margin-bottom:14px}
+.section-head > .section-title:last-child::after,.section-head > div > .section-title:last-child::after,#team .section-title::after{margin-bottom:0}
+#story .section-title{font-size:clamp(1.05rem,5.4vw,2.2rem)}
+#ceo .section-head > p{margin-bottom:10px}
+.sector-block h3{font-size:clamp(1.05rem,5vw,1.7rem)!important}
+@media(max-width:640px){.section-badge{font-size:10.5px;padding:6px 10px}}
+@media(max-width:640px){#trionnMenuOverlay nav a.menu-link-item{font-size:clamp(1.05rem,6vw,1.9rem)}}
+
+/* =========================================================================
+   ASSESSMENT PAGE — two boxes, questions, details form and result
+   ========================================================================= */
+#assessment [hidden]{display:none!important}
+main > #assessment:not(#home):not(#marqueeSection){padding-top:clamp(36px,3.6vw,52px)}
+#assessment .section-title{max-width:none;font-size:clamp(1.05rem,5.4vw,2.2rem)}
+#assessment .section-head{margin-bottom:clamp(22px,2.2vw,30px)}
+#assessment [data-focus]:focus{outline:none}
+#assessment button:focus-visible,#assessment a:focus-visible,#assessment input:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+.test-intro{font-size:1.05rem;line-height:1.7}
+
+.test-boxes{display:grid;gap:var(--gap)}
+.test-box{display:flex;flex-direction:column;align-items:flex-start;gap:12px;text-align:left;padding:clamp(24px,2.3vw,32px);background:var(--sage);border:2px solid var(--charcoal);border-radius:20px;box-shadow:5px 5px 0 var(--charcoal);cursor:pointer;transition:transform .2s var(--smooth),box-shadow .2s var(--smooth)}
+.test-box:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 var(--charcoal)}
+.test-box:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--charcoal)}
+.test-box-facts{font:700 12px/1.5 'Space Mono',monospace}
+.test-box-title{font:800 clamp(1.15rem,1.8vw,1.45rem)/1.25 Syne,sans-serif;text-wrap:balance}
+.test-box-text{line-height:1.7;max-width:46ch}
+.test-box-facts{margin-top:auto;padding-top:16px;width:100%;border-top:2px dashed rgba(52,53,54,.25)}
+.test-box-go,.test-btn{display:inline-flex;align-items:center;gap:10px;background:var(--yellow);color:var(--charcoal);border:2px solid var(--charcoal);border-radius:12px;padding:12px 20px;font-weight:800;line-height:1.3;box-shadow:3px 3px 0 var(--charcoal)}
+@media(min-width:768px){.test-boxes{grid-template-columns:1fr 1fr}}
+
+.test-app{max-width:860px;margin-inline:auto}
+.test-top{display:flex;justify-content:space-between;align-items:center;gap:8px 20px;flex-wrap:wrap;margin-bottom:26px;font-weight:700}
+.test-link{font-weight:700;text-decoration:underline;text-decoration-color:var(--green);text-decoration-thickness:2px;text-underline-offset:5px;padding:8px 0}
+.test-meta{display:flex;justify-content:space-between;gap:4px 14px;flex-wrap:wrap;font:700 13px/1.6 'Space Mono',monospace}
+.test-meter{height:12px;margin:8px 0 22px;background:var(--cream);border:1.5px solid var(--charcoal);border-radius:20px;overflow:hidden}
+.test-meter span{display:block;height:100%;background:var(--green);transition:width .3s var(--smooth)}
+.test-panel{background:var(--sage);border:2px solid var(--charcoal);border-radius:20px;box-shadow:5px 5px 0 var(--charcoal);padding:clamp(22px,4vw,44px)}
+.test-question{font-weight:700;font-size:clamp(1.15rem,2.5vw,1.6rem);line-height:1.45;text-wrap:balance}
+@media(min-width:768px){.test-question{min-height:4.35em}}
+.test-options{display:grid;gap:12px;margin-top:26px}
+.test-option{display:flex;flex-direction:column;justify-content:center;gap:2px;min-height:64px;padding:12px 18px;text-align:left;background:var(--cream);border:2px solid var(--charcoal);border-radius:14px;cursor:pointer;transition:background-color .15s}
+.test-option span{font-size:13px}
+.test-option[aria-pressed=true]{background:var(--yellow)}
+@media(hover:hover){.test-option:hover{background:var(--yellow)}}
+@media(min-width:640px){.test-options.cols-2{grid-template-columns:1fr 1fr}.test-options.cols-3{grid-template-columns:repeat(3,1fr)}.test-option{text-align:center;align-items:center;min-height:84px}}
+.test-actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:26px}
+.test-actions p{font-size:14px;line-height:1.6}
+.test-btn{cursor:pointer;transition:transform .15s,box-shadow .15s}
+.test-btn:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--charcoal)}
+.test-btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--charcoal)}
+.test-btn.secondary{background:var(--cream)}
+.test-btn:disabled{opacity:.5;cursor:not-allowed;transform:none;box-shadow:none}
+
+.test-heading{font:800 clamp(1.2rem,3.2vw,2rem)/1.25 Syne,sans-serif;letter-spacing:-.01em;text-wrap:balance;margin-bottom:10px;overflow-wrap:break-word}
+.test-fields{display:grid;gap:18px 20px;margin:24px 0 20px}
+.test-field label{display:block;font-weight:700;margin-bottom:6px}
+.test-field input{width:100%;min-height:50px;padding:11px 14px;font-size:16px;color:var(--charcoal);background:var(--cream);border:2px solid var(--charcoal);border-radius:12px}
+.test-consent{display:flex;gap:12px;align-items:flex-start;line-height:1.6;cursor:pointer}
+.test-consent input{width:20px;height:20px;margin-top:3px;flex:none;accent-color:var(--green)}
+.test-error{display:inline-block;margin-top:8px;padding:4px 10px;font-size:14px;font-weight:700;background:var(--yellow);border-radius:6px}
+@media(min-width:640px){.test-fields{grid-template-columns:1fr 1fr}}
+
+.test-preview{margin-bottom:18px;padding:12px 16px;font-weight:700;background:var(--yellow);border:2px solid var(--charcoal);border-radius:12px}
+.test-number{margin-top:8px}
+.test-number .test-link{margin-left:8px}
+.test-hint{margin-top:6px;font-size:14px;line-height:1.5}
+
+/* Services page: boxes side by side share their rows, so titles, text, lists and tags line up */
+.even-grid{display:grid;gap:28px}
+.svc-list{padding-bottom:14px}
+.svc-list .wk-disclosure:first-child{margin-top:0}
+.svc-note{margin-top:28px;font-size:15px;line-height:1.6}
+@media(min-width:1024px){
+  .even-grid{grid-template-columns:repeat(3,1fr);gap:0 28px}
+  .even-grid > *{display:grid;grid-template-rows:subgrid;row-gap:0;align-content:start}
+  .even-services > *{grid-row:span 6}
+  .even-services > * > div:first-child{display:contents}
+  .even-skills > *{grid-row:span 2}
+}

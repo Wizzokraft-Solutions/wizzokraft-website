@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Wizzokraft Solutions — The Wizzokraft Universe</title>
+<meta content="Wizzokraft Solutions, Ahmedabad: business and communication consultation, mentoring, and training and development. Unconventional thinking. Practical solutions." name="description"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&amp;family=Space+Mono:ital,wght@0,400;0,700;1,400&amp;family=Syne:wght@700;800&amp;display=swap" rel="stylesheet"/>
+<link href="css/style.css" rel="stylesheet"/>
+<link href="css/tailwind.css" rel="stylesheet"/>
+<script>try { if (sessionStorage.getItem('wk-visited')) document.documentElement.classList.add('skip-preloader'); } catch (e) {}</script>
+</head>
+<body class="antialiased selection:bg-wyellow selection:text-charcoal relative">
+<div aria-label="Loading Wizzokraft Solutions" id="preloader">
+<div class="curtain-top"></div>
+<div class="curtain-bottom"></div>
+<div class="preloader-core relative z-10 flex flex-col items-center justify-center p-6">
+<div class="relative w-56 h-56 sm:w-64 sm:h-64 flex items-center justify-center">
+<svg class="orbit-text-ring absolute inset-0 w-full h-full" viewbox="0 0 240 240">
+<defs>
+<path d="M 120, 120 m -92, 0 a 92,92 0 1,1 184,0 a 92,92 0 1,1 -184,0" id="preloaderOrbitPath"></path>
+</defs>
+<text fill="#343536" font-family="'Space Mono', monospace" font-size="11.5" font-weight="700" letter-spacing="3.2">
+<textpath href="#preloaderOrbitPath" startoffset="0%">
+              WIZZOKRAFT SOLUTIONS • WE DONT FOLLOW THE BOX WE THINK OUT OF IT •
+            </textpath>
+</text>
+</svg>
+<img alt="Wizzokraft original spiral emblem" class="preloader-spiral-pulse w-28 h-28 sm:w-32 sm:h-32 drop-shadow-[4px_4px_0_rgba(52,53,54,0.18)] official-emblem" src="images/wizzokraft-emblem.webp"/>
+</div>
+<div class="mt-4 flex items-baseline gap-2.5">
+<span class="font-display font-extrabold text-4xl tracking-tight text-charcoal" id="preloaderCounter">00</span>
+<span class="font-mono text-xs font-bold text-charcoal/60">/ 100</span>
+</div>
+<button class="mt-4 font-mono text-xs font-bold uppercase tracking-widest px-4 py-1.5 rounded-full border-2 border-charcoal bg-sage hover:bg-wyellow transition-colors" id="skipPreloaderBtn" type="button">
+        SKIP →
+      </button>
+</div>
+</div>
+<canvas class="fixed inset-0 pointer-events-none z-[8600]" id="particleCanvas"></canvas>
+<div aria-hidden="true" class="hidden xl:flex fixed right-3 top-24 bottom-8 w-8 pointer-events-none z-30 flex-col items-center">
+<svg class="w-full h-full overflow-visible" preserveaspectratio="none" viewbox="0 0 32 600">
+<path d="M16 0 C 27 75, 5 150, 16 225 C 27 300, 5 375, 16 450 C 27 525, 16 565, 16 600" fill="none" opacity="0.22" stroke="#343536" stroke-dasharray="4 6" stroke-width="1.5"></path>
+<path d="M16 0 C 27 75, 5 150, 16 225 C 27 300, 5 375, 16 450 C 27 525, 16 565, 16 600" fill="none" id="thinkingThreadPath" stroke="#7FAD3D" stroke-linecap="round" stroke-width="3.5"></path>
+<circle cx="16" cy="10" fill="#FAF9F3" r="3.5" stroke="#343536" stroke-width="1.5"></circle>
+<circle cx="16" cy="115" fill="#FAF9F3" r="3.5" stroke="#343536" stroke-width="1.5"></circle>
+<circle cx="16" cy="225" fill="#FAF9F3" r="3.5" stroke="#343536" stroke-width="1.5"></circle>
+<circle cx="16" cy="340" fill="#FAF9F3" r="3.5" stroke="#343536" stroke-width="1.5"></circle>
+<circle cx="16" cy="450" fill="#FAF9F3" r="3.5" stroke="#343536" stroke-width="1.5"></circle>
+<circle cx="16" cy="585" fill="#FAF9F3" r="3.5" stroke="#343536" stroke-width="1.5"></circle>
+<circle cx="16" cy="0" fill="#FFD522" id="threadBead" r="6" stroke="#343536" stroke-width="2"></circle>
+</svg>
+</div>
+<header class="sticky top-0 z-50 bg-cream/95 backdrop-blur-md border-b-2 border-charcoal">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex items-center justify-between h-20 gap-3">
+<a aria-label="Wizzokraft Solutions Home" class="flex items-center group focus:outline-none shrink-0" href="#home">
+<img alt="Wizzokraft Solutions" class="h-9 sm:h-11 w-auto transition-transform duration-200 group-hover:-rotate-1 official-wordmark" src="images/wizzokraft-logo.webp" style="object-fit:contain; width:auto;"/>
+</a>
+<!-- Page navigation -->
+<nav aria-label="Main" class="hidden lg:flex items-center gap-0.5">
+<a class="px-3 py-2 rounded-full font-bold text-sm transition-colors bg-charcoal text-cream" aria-current="page" href="index.html">Home</a>
+<a class="px-3 py-2 rounded-full font-bold text-sm transition-colors hover:bg-sage" href="services.html">Services</a>
+<a class="px-3 py-2 rounded-full font-bold text-sm transition-colors hover:bg-sage" href="about.html">Our Story</a>
+<a class="px-3 py-2 rounded-full font-bold text-sm transition-colors hover:bg-sage" href="projects.html">Projects</a>
+<a class="px-3 py-2 rounded-full font-bold text-sm transition-colors hover:bg-sage" href="assessment.html">Assessment</a>
+</nav>
+<div class="flex items-center gap-2 sm:gap-3">
+<button aria-pressed="false" class="hidden md:inline-flex lg:hidden xl:inline-flex items-center gap-1.5 px-3 py-2 rounded-full border-2 border-charcoal bg-cream hover:bg-sage font-mono text-[11px] font-bold transition-colors" id="soundToggleBtn" type="button">
+<span class="w-2 h-2 rounded-full bg-charcoal/40" id="soundDot"></span>
+<span id="soundLabel">♪ SOUND: OFF</span>
+</button>
+<button aria-pressed="false" class="hidden sm:inline-flex lg:hidden xl:inline-flex items-center gap-1.5 px-3 py-2 rounded-full border-2 border-charcoal bg-cream hover:bg-sage font-mono text-[11px] font-bold transition-colors" id="rhythmToggleBtn" type="button">
+<span class="w-2 h-2 rounded-full bg-wgreen" id="rhythmDot"></span>
+<span id="rhythmLabel">RHYTHM: FLUID</span>
+</button>
+<a class="roll-trigger hidden sm:inline-flex items-center gap-2 tactile-btn bg-wyellow text-charcoal font-bold text-xs sm:text-sm px-4 sm:px-5 py-2.5 rounded-full" data-magnetic="" href="contact.html">
+<span class="roll-text-wrap" data-text="Let's Talk">
+<span class="roll-text-inner">Let's Talk</span>
+</span>
+<span aria-hidden="true">↗</span>
+</a>
+<button aria-controls="trionnMenuOverlay" aria-expanded="false" class="roll-trigger tactile-btn bg-charcoal text-cream hover:bg-wgreen hover:text-charcoal font-mono font-bold text-xs sm:text-sm px-4 sm:px-5 py-2.5 rounded-full inline-flex items-center gap-2.5" data-magnetic="" id="openMenuBtn" type="button">
+<span class="roll-text-wrap" data-text="MENU">
+<span class="roll-text-inner">MENU</span>
+</span>
+<span aria-hidden="true" class="flex flex-col gap-1 w-4">
+<span class="block h-0.5 w-full bg-current rounded"></span>
+<span class="block h-0.5 w-3 bg-current rounded ml-auto"></span>
+</span>
+</button>
+</div>
+</div>
+</div>
+</header>
+<div aria-label="Site Navigation" aria-modal="true" id="trionnMenuOverlay" role="dialog">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 min-h-screen flex flex-col justify-between">
+<div class="flex items-center justify-between border-b-2 border-cream/20 pb-5">
+<div class="flex items-center gap-3">
+<img alt="Wizzokraft original spiral emblem" class="w-9 h-9 official-emblem" src="images/wizzokraft-emblem.webp"/>
+<span class="hidden sm:inline font-mono text-xs sm:text-sm font-bold tracking-widest uppercase text-wyellow">
+            THE WIZZOKRAFT UNIVERSE
+          </span>
+</div>
+<div class="flex items-center gap-2.5">
+<button class="whitespace-nowrap md:hidden lg:inline-block xl:hidden px-3 py-2 rounded-full border-2 border-cream/40 font-mono text-[11px] font-bold text-cream" id="soundToggleMenu" type="button">
+            ♪ SOUND: OFF
+          </button>
+<button class="sm:hidden lg:inline-block xl:hidden px-3 py-2 rounded-full border-2 border-cream/40 font-mono text-[11px] font-bold text-wyellow" id="rhythmToggleMenu" type="button">
+            FLUID
+          </button>
+<button class="whitespace-nowrap tactile-btn bg-wyellow text-charcoal font-mono font-bold text-xs sm:text-sm px-5 py-2.5 rounded-full" id="closeMenuBtn" type="button">
+            CLOSE ×
+          </button>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-10 py-8 sm:py-12 items-start">
+<nav aria-label="Full-Screen Menu Links" class="lg:col-span-7 flex flex-col gap-2.5 sm:gap-3">
+<a class="menu-nav-link menu-link-item roll-trigger group flex items-baseline gap-4 font-display font-extrabold text-3xl sm:text-5xl hover:text-wyellow" aria-current="page" href="index.html">
+<span class="font-mono text-xs sm:text-sm text-wgreen">01</span>
+<span class="roll-text-wrap" data-text="Home"><span class="roll-text-inner">Home</span></span>
+</a>
+<a class="menu-nav-link menu-link-item roll-trigger group flex items-baseline gap-4 font-display font-extrabold text-3xl sm:text-5xl hover:text-wyellow" href="services.html">
+<span class="font-mono text-xs sm:text-sm text-wgreen">02</span>
+<span class="roll-text-wrap" data-text="Services"><span class="roll-text-inner">Services</span></span>
+</a>
+<a class="menu-nav-link menu-link-item roll-trigger group flex items-baseline gap-4 font-display font-extrabold text-3xl sm:text-5xl hover:text-wyellow" href="about.html">
+<span class="font-mono text-xs sm:text-sm text-wgreen">03</span>
+<span class="roll-text-wrap" data-text="Our Story"><span class="roll-text-inner">Our Story</span></span>
+</a>
+<a class="menu-nav-link menu-link-item roll-trigger group flex items-baseline gap-4 font-display font-extrabold text-3xl sm:text-5xl hover:text-wyellow" href="projects.html">
+<span class="font-mono text-xs sm:text-sm text-wgreen">04</span>
+<span class="roll-text-wrap" data-text="Projects"><span class="roll-text-inner">Projects</span></span>
+</a>
+<a class="menu-nav-link menu-link-item roll-trigger group flex items-baseline gap-4 font-display font-extrabold text-3xl sm:text-5xl hover:text-wyellow" href="assessment.html">
+<span class="font-mono text-xs sm:text-sm text-wgreen">05</span>
+<span class="roll-text-wrap" data-text="Entrepreneurial Assessment"><span class="roll-text-inner">Entrepreneurial Assessment</span></span>
+</a>
+<div class="pt-4 menu-link-item flex flex-wrap gap-3">
+<a class="menu-nav-link inline-flex items-center gap-2.5 px-5 py-3 rounded-2xl bg-wyellow text-charcoal font-display font-extrabold text-base sm:text-lg border-2 border-cream hover:bg-wgreen transition-colors" href="contact.html">
+<span>Let's Talk</span>
+<span aria-hidden="true">↗</span>
+</a>
+<a class="menu-nav-link inline-flex items-center gap-2.5 px-5 py-3 rounded-2xl bg-wyellow text-charcoal font-display font-extrabold text-base sm:text-lg border-2 border-cream hover:bg-wgreen transition-colors" href="about.html#ceo">
+<span>✦ Meet Our CEO</span>
+<span>→</span>
+</a>
+</div>
+</nav>
+<div class="lg:col-span-5 space-y-6 lg:border-l-2 lg:border-cream/20 lg:pl-10">
+<div class="space-y-2">
+<span class="font-mono text-xs font-bold uppercase tracking-widest text-wyellow">Business Enquiry</span>
+<a class="block font-display font-bold text-xl sm:text-2xl hover:text-wyellow transition-colors break-all" href="mailto:wizzokrafts@gmail.com">
+              wizzokrafts@gmail.com
+            </a>
+<a class="block font-mono text-base text-cream/85 hover:text-wgreen transition-colors" href="tel:+917874611555">
+              +91 78746 11555
+            </a>
+</div>
+<div class="space-y-2 pt-4 border-t border-cream/20">
+<span class="font-mono text-xs font-bold uppercase tracking-widest text-wgreen">CEO Direct</span>
+<p class="font-display font-bold text-lg">Samrendra Srivastava</p>
+<a class="inline-flex items-center gap-2 font-mono text-base text-wyellow hover:underline" href="https://wa.me/919909956777?text=Hi%20Samrendra%2C%20I%20would%20like%20to%20book%20a%2030-minute%20call%20with%20Wizzokraft%20Solutions." rel="noopener noreferrer" target="_blank">
+              +91 99099 56777 (Book 30-Min Call ↗)
+            </a>
+</div>
+<div class="space-y-2 pt-4 border-t border-cream/20">
+<span class="font-mono text-xs font-bold uppercase tracking-widest text-cream/65">Socials</span>
+<div class="flex flex-wrap gap-3 pt-1">
+<a class="px-4 py-2 rounded-full border-2 border-cream/40 hover:border-wyellow hover:text-wyellow font-mono text-xs font-bold transition-colors" href="https://instagram.com/wizzokraft" rel="noopener noreferrer" target="_blank">
+                Instagram @wizzokraft
+              </a>
+<a class="px-4 py-2 rounded-full border-2 border-cream/40 hover:border-wgreen hover:text-wgreen font-mono text-xs font-bold transition-colors" href="https://www.linkedin.com/in/samrendra-srivastava-2404b319" rel="noopener noreferrer" target="_blank">
+                LinkedIn: Samrendra Srivastava
+              </a>
+</div>
+</div>
+<div class="pt-4 border-t border-cream/20 flex items-center justify-between gap-4">
+<div>
+<span class="block font-mono text-[10px] uppercase tracking-widest text-cream/60">Ahmedabad, India</span>
+<span class="font-mono text-sm font-bold text-wyellow" id="menuLiveClock">LOADING IST...</span>
+</div>
+<img alt="Wizzokraft original spiral emblem" class="w-16 h-16 orbit-text-ring shrink-0 official-emblem" src="images/wizzokraft-emblem.webp"/>
+</div>
+</div>
+</div>
+<div class="border-t-2 border-cream/20 pt-4 flex flex-wrap items-center justify-between gap-3 font-mono text-xs text-cream/60">
+<span>C-707, PNTC, Satellite, Ahmedabad – 380015</span>
+<span class="text-wyellow font-bold">WE DONT FOLLOW THE BOX WE THINK OUT OF IT</span>
+</div>
+</div>
+</div>
+<main>
+<section class="relative overflow-hidden border-b-2 border-charcoal pt-6 pb-14 sm:pt-10 sm:pb-20" id="home">
+<canvas class="absolute inset-0 w-full h-full pointer-events-none" id="heroCanvas"></canvas>
+<div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex flex-wrap items-center justify-between gap-3 pb-5 mb-8 border-b-2 border-dashed border-charcoal/25 font-mono text-[11px] sm:text-xs font-bold">
+<div class="inline-flex items-center gap-2 bg-wyellow border-2 border-charcoal px-3 py-1 rounded-lg shadow-[3px_3px_0_#343536]">
+<span class="w-2 h-2 rounded-full bg-wgreen inline-block"></span>
+<span>HOME PAGE</span>
+</div>
+<div class="flex flex-wrap items-center gap-3 text-charcoal/80">
+<span id="heroDateline">AHMEDABAD • LOADING DATE • IST</span>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+<div class="lg:col-span-7 space-y-6">
+<h1 class="font-display font-extrabold text-4xl sm:text-5xl xl:text-[3.85rem] leading-[0.98] tracking-tight text-charcoal">
+              THE
+              <span class="broken-box-word mx-1" id="shatterWordFrame">
+<span class="box-pin tl"></span>
+<span class="box-pin tr"></span>
+<span class="box-pin bl"></span>
+<span class="box-pin br"></span>
+                BOX
+              </span>
+              OF “THINK OUT OF THE BOX” WAS BROKEN BY OUR TEAM.
+            </h1><p class="brand-tagline font-mono font-bold">WE DONT FOLLOW THE BOX WE THINK OUT OF IT</p>
+<div class="flex flex-wrap gap-2.5 pt-1">
+<span class="pill-drift-1 px-4 py-2 rounded-full bg-sage border-2 border-charcoal shadow-[3px_3px_0_#343536] font-mono text-[11px] sm:text-xs font-bold">
+                STRATEGY + COMMUNICATION
+              </span>
+<span class="pill-drift-2 px-4 py-2 rounded-full bg-sage border-2 border-charcoal shadow-[3px_3px_0_#343536] font-mono text-[11px] sm:text-xs font-bold">
+                LEADERSHIP + PERSPECTIVE
+              </span>
+<span class="pill-drift-3 px-4 py-2 rounded-full bg-sage border-2 border-charcoal shadow-[3px_3px_0_#343536] font-mono text-[11px] sm:text-xs font-bold">
+                BEHAVIOUR + THINKING + SKILLS
+              </span>
+</div>
+<div class="hero-actions flex flex-wrap items-center gap-2.5 pt-1">
+<a class="roll-trigger tactile-btn bg-charcoal text-cream hover:bg-wgreen hover:text-charcoal font-bold text-sm px-4 py-3 rounded-2xl inline-flex items-center gap-2" data-magnetic="" href="contact.html">
+<span class="roll-text-wrap" data-text="Discuss Your Project">
+<span class="roll-text-inner">Discuss Your Project</span>
+</span>
+<span aria-hidden="true">→</span>
+</a>
+<a class="roll-trigger tactile-btn bg-wyellow text-charcoal font-bold text-sm px-4 py-3 rounded-2xl inline-flex items-center gap-2" data-magnetic="" href="https://wa.me/919909956777?text=Hi%20Samrendra%2C%20I%20would%20like%20to%20book%20a%2030-minute%20call%20with%20Wizzokraft%20Solutions." rel="noopener noreferrer" target="_blank">
+<span class="roll-text-wrap" data-text="Book a 30-Minute Call">
+<span class="roll-text-inner">Book a 30-Minute Call</span>
+</span>
+<span aria-hidden="true">↗</span>
+</a>
+<button class="tactile-btn bg-cream hover:bg-sage text-charcoal font-mono text-xs font-bold px-3 py-2.5 rounded-2xl inline-flex items-center gap-2.5 select-none" id="holdBreakBtn" type="button">
+<span class="relative w-6 h-6 inline-flex items-center justify-center">
+<svg class="w-6 h-6 -rotate-90" viewbox="0 0 36 36">
+<circle cx="18" cy="18" fill="none" r="14" stroke="#EDF3E2" stroke-width="4"></circle>
+<circle cx="18" cy="18" fill="none" id="holdRingProgress" r="14" stroke="#7FAD3D" stroke-dasharray="88" stroke-dashoffset="88" stroke-linecap="round" stroke-width="4"></circle>
+</svg>
+<span class="absolute w-2 h-2 rounded-full bg-charcoal"></span>
+</span>
+<span id="holdBreakLabel">HOLD TO BREAK THE BOX</span>
+</button>
+</div>
+</div>
+<div class="lg:col-span-5 flex flex-col items-center justify-center">
+<div class="relative w-full max-w-[410px] aspect-square flex items-center justify-center cursor-pointer select-none" id="heroSpiralStage">
+<div class="absolute -top-2 right-0 sm:right-2 z-20 bg-wyellow border-2 border-charcoal shadow-[4px_4px_0_#343536] px-4 py-2 rounded-2xl rotate-3 quiet-hero-stamp" id="heroSpiralBadge">
+<span class="font-mono text-[11px] font-bold uppercase tracking-wider text-charcoal">
+                  WE SEE WHAT OTHERS OVERLOOK
+                </span>
+</div>
+<div class="absolute -bottom-1 left-0 sm:left-2 z-20 bg-cream border-2 border-charcoal shadow-[4px_4px_0_#343536] px-4 py-2 rounded-2xl -rotate-2 quiet-hero-stamp" id="heroSpiralCaption">
+<span class="font-display font-extrabold text-xs sm:text-sm text-charcoal" id="heroSpiralCaptionText">
+                  WIZZOKRAFT SOLUTIONS
+                </span>
+</div>
+<img alt="Wizzokraft original spiral emblem" class="w-full h-full official-emblem hero-original" id="heroSpiralSvg" src="images/wizzokraft-emblem.webp" style="object-fit:contain;"/>
+</div>
+</div>
+</div>
+<div class="mt-10 sm:mt-14 flex justify-center">
+<a aria-label="Scroll to explore" class="inline-flex flex-col items-center gap-1.5 group focus:outline-none" href="#explore">
+<svg class="w-8 h-11 text-charcoal group-hover:text-wgreen transition-colors" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.4" viewbox="0 0 36 52">
+<path d="M18 3 C8 3 4 10 4 21 C4 34 8 47 18 48 C28 47 32 34 32 21 C32 10 28 3 18 3 Z"></path>
+<line class="scroll-wheel-dot" x1="18" x2="18" y1="12" y2="20"></line>
+</svg>
+<span class="font-mono text-[10px] font-bold tracking-widest uppercase text-charcoal/70">Scroll</span>
+</a>
+</div>
+</div>
+<svg aria-hidden="true" class="brand-curves" preserveaspectratio="none" viewbox="0 0 1440 130"><path d="M0 100 C300 0 490 140 790 95 S1200 10 1440 65" fill="none" stroke="#7FAD3D" stroke-width="2"></path><path d="M0 120 C310 20 500 160 800 115 S1210 30 1440 85" fill="none" stroke="#FFD522" stroke-width="3"></path></svg></section>
+<section aria-label="Kinetic Marquee" class="bg-charcoal text-cream border-b-2 border-charcoal py-4 overflow-hidden select-none" id="marqueeSection">
+<div class="flex whitespace-nowrap will-change-transform font-display font-extrabold text-lg sm:text-2xl tracking-wide mb-1.5" id="marqueeRow1">
+<div class="flex items-center gap-8 pr-8">
+<span class="text-wyellow">THE BOX WAS BROKEN</span>
+<span class="text-wgreen">•</span>
+<span>STRATEGY + COMMUNICATION</span>
+<span class="text-wyellow">•</span>
+<span class="text-sage">LEADERSHIP + PERSPECTIVE</span>
+<span class="text-wgreen">•</span>
+<span>LESS CORPORATE NOISE</span>
+<span class="text-wyellow">•</span>
+</div>
+<div aria-hidden="true" class="flex items-center gap-8 pr-8">
+<span class="text-wyellow">THE BOX WAS BROKEN</span>
+<span class="text-wgreen">•</span>
+<span>STRATEGY + COMMUNICATION</span>
+<span class="text-wyellow">•</span>
+<span class="text-sage">LEADERSHIP + PERSPECTIVE</span>
+<span class="text-wgreen">•</span>
+<span>LESS CORPORATE NOISE</span>
+<span class="text-wyellow">•</span>
+</div>
+<div aria-hidden="true" class="flex items-center gap-8 pr-8">
+<span class="text-wyellow">THE BOX WAS BROKEN</span>
+<span class="text-wgreen">•</span>
+<span>STRATEGY + COMMUNICATION</span>
+<span class="text-wyellow">•</span>
+<span class="text-sage">LEADERSHIP + PERSPECTIVE</span>
+<span class="text-wgreen">•</span>
+<span>LESS CORPORATE NOISE</span>
+<span class="text-wyellow">•</span>
+</div>
+</div>
+<div class="flex whitespace-nowrap will-change-transform font-mono text-xs sm:text-sm font-bold tracking-widest uppercase text-cream/85" id="marqueeRow2">
+<div class="flex items-center gap-8 pr-8">
+<span>WE DONT FOLLOW THE BOX WE THINK OUT OF IT</span>
+<span class="text-wyellow">✶</span>
+<span class="text-wgreen">BEHAVIOUR + THINKING + SKILLS</span>
+<span class="text-wyellow">✶</span>
+<span>UNCONVENTIONAL THINKING. PRACTICAL SOLUTIONS.</span>
+<span class="text-wgreen">✶</span>
+</div>
+<div aria-hidden="true" class="flex items-center gap-8 pr-8">
+<span>WE DONT FOLLOW THE BOX WE THINK OUT OF IT</span>
+<span class="text-wyellow">✶</span>
+<span class="text-wgreen">BEHAVIOUR + THINKING + SKILLS</span>
+<span class="text-wyellow">✶</span>
+<span>UNCONVENTIONAL THINKING. PRACTICAL SOLUTIONS.</span>
+<span class="text-wgreen">✶</span>
+</div>
+<div aria-hidden="true" class="flex items-center gap-8 pr-8">
+<span>WE DONT FOLLOW THE BOX WE THINK OUT OF IT</span>
+<span class="text-wyellow">✶</span>
+<span class="text-wgreen">BEHAVIOUR + THINKING + SKILLS</span>
+<span class="text-wyellow">✶</span>
+<span>UNCONVENTIONAL THINKING. PRACTICAL SOLUTIONS.</span>
+<span class="text-wgreen">✶</span>
+</div>
+</div>
+</section>
+<section class="py-16 sm:py-24 border-b-2 border-charcoal bg-cream" id="explore">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="reveal-el section-head head-split">
+<div>
+<span class="section-badge">EXPLORE</span>
+<h2 class="font-display font-extrabold section-title">LESS CORPORATE NOISE.</h2>
+</div>
+<div class="head-aside"><p>Business and communication consultation, mentoring, and training and development. Unconventional thinking with practical solutions.</p>
+<p class="font-display font-bold text-lg mt-2">Clarity in Strategy. Confidence in Execution.</p></div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-7">
+<a class="reveal-el tilt-card tactile-card bg-sage rounded-3xl p-8 flex flex-col justify-between group" data-tilt="" href="services.html">
+<div>
+<div class="flex items-center justify-between mb-6">
+<span class="font-mono text-xs font-bold uppercase">Services</span>
+<span aria-hidden="true" class="w-11 h-11 rounded-full bg-wyellow border-2 border-charcoal flex items-center justify-center font-bold text-lg transition-transform duration-300 group-hover:rotate-45">↗</span>
+</div>
+<h3 class="explore-title font-display font-extrabold mb-3">THREE DISCIPLINES. ONE UNCONVENTIONAL WAY OF THINKING.</h3>
+<p class="text-base text-charcoal/85 leading-relaxed mb-6">Consultation. Mentoring. Training &amp; Development.</p>
+</div>
+<div class="pt-4 border-t-2 border-dashed border-charcoal/25 font-mono text-xs font-bold uppercase tracking-wider">Our Services →</div>
+</a>
+<a class="reveal-el tilt-card tactile-card bg-sage rounded-3xl p-8 flex flex-col justify-between group" data-tilt="" href="about.html">
+<div>
+<div class="flex items-center justify-between mb-6">
+<span class="font-mono text-xs font-bold uppercase">Our Story</span>
+<span aria-hidden="true" class="w-11 h-11 rounded-full bg-wyellow border-2 border-charcoal flex items-center justify-center font-bold text-lg transition-transform duration-300 group-hover:rotate-45">↗</span>
+</div>
+<h3 class="explore-title font-display font-extrabold mb-3">THE PERSPECTIVE YOUR BOARDROOM ACTUALLY NEEDS.</h3>
+<p class="text-base text-charcoal/85 leading-relaxed mb-6">Just experienced minds, unconventional thinking, and solutions that make business sense.</p>
+</div>
+<div class="pt-4 border-t-2 border-dashed border-charcoal/25 font-mono text-xs font-bold uppercase tracking-wider">Our Story, CEO &amp; Team →</div>
+</a>
+<a class="reveal-el tilt-card tactile-card bg-sage rounded-3xl p-8 flex flex-col justify-between group" data-tilt="" href="projects.html">
+<div>
+<div class="flex items-center justify-between mb-6">
+<span class="font-mono text-xs font-bold uppercase">Projects</span>
+<span aria-hidden="true" class="w-11 h-11 rounded-full bg-wyellow border-2 border-charcoal flex items-center justify-center font-bold text-lg transition-transform duration-300 group-hover:rotate-45">↗</span>
+</div>
+<h3 class="explore-title font-display font-extrabold mb-3">DIFFERENT CHALLENGES. DIFFERENT STORIES.</h3>
+<p class="text-base text-charcoal/85 leading-relaxed mb-6">Experience across industries, organisations, and professional assignments.</p>
+</div>
+<div class="pt-4 border-t-2 border-dashed border-charcoal/25 font-mono text-xs font-bold uppercase tracking-wider">Projects &amp; Sectors →</div>
+</a>
+<a class="reveal-el tilt-card tactile-card bg-sage rounded-3xl p-8 flex flex-col justify-between group" data-tilt="" href="assessment.html">
+<div>
+<div class="flex items-center justify-between mb-6">
+<span class="font-mono text-xs font-bold uppercase">Entrepreneurial Assessment</span>
+<span aria-hidden="true" class="w-11 h-11 rounded-full bg-wyellow border-2 border-charcoal flex items-center justify-center font-bold text-lg transition-transform duration-300 group-hover:rotate-45">↗</span>
+</div>
+<h3 class="explore-title font-display font-extrabold mb-3">HOW DOES YOUR MIND WORK?</h3>
+<p class="text-base text-charcoal/85 leading-relaxed mb-6">Discover your entrepreneurial potential through our structured self-assessment tools.</p>
+</div>
+<div class="pt-4 border-t-2 border-dashed border-charcoal/25 font-mono text-xs font-bold uppercase tracking-wider">Entrepreneurial Assessment →</div>
+</a>
+</div>
+<div class="reveal-el mt-12 tactile-card bg-sage rounded-3xl p-7 sm:p-10 flex flex-col sm:flex-row items-center justify-between gap-6">
+<h3 class="font-display font-extrabold text-2xl sm:text-3xl text-center sm:text-left">
+            YOUR CHALLENGE. <span class="text-charcoal">OUR FRESH PERSPECTIVE.</span>
+</h3>
+<a class="roll-trigger tactile-btn bg-wyellow text-charcoal font-display font-extrabold text-sm sm:text-base px-7 py-3.5 rounded-2xl shrink-0" data-magnetic="" href="contact.html">
+<span class="roll-text-wrap" data-text="Let's Talk"><span class="roll-text-inner">Let's Talk</span></span>
+</a>
+</div>
+</div>
+</section>
+<section class="wk-universe" id="brand-universe"><div class="max-w-7xl mx-auto px-6 lg:px-8 mb-12"><span class="section-badge">THE WIZZOKRAFT UNIVERSE</span><h2 class="font-display font-extrabold section-title">DIFFERENT WORLDS. SHARED JOURNEYS.</h2><p>Professional associations and experience across industries.</p><button aria-pressed="false" class="tactile-btn rounded-full px-5 py-2 mt-6 font-mono text-xs" data-pause="" type="button">Pause motion</button></div><div aria-label="Organisation logos" class="wk-row" tabindex="0"><div class="wk-track"><div class="wk-group"><div class="wk-logo"><img alt="Equilym" decoding="async" src="images/logos/equilym.webp"/></div><div class="wk-logo"><img alt="NIPER" decoding="async" src="images/logos/niper.webp"/></div><div class="wk-logo"><img alt="GLS University" decoding="async" src="images/logos/gls-university.webp"/></div><div class="wk-logo"><img alt="LJ University" decoding="async" src="images/logos/lj-university.webp"/></div><div class="wk-logo"><img alt="NIFT" decoding="async" src="images/logos/nift.webp"/></div><div class="wk-logo"><img alt="Artem Health Tech" decoding="async" src="images/logos/artem-health-tech.webp"/></div><div class="wk-logo"><img alt="Bhakti Roots" decoding="async" src="images/logos/bhakti-roots.webp"/></div><div class="wk-logo"><img alt="Radhaji" decoding="async" src="images/logos/radhaji.webp"/></div><div class="wk-logo"><img alt="Institute for Plasma Research" decoding="async" src="images/logos/institute-for-plasma-research.webp"/></div><div class="wk-logo"><img alt="GSC Bank" decoding="async" src="images/logos/gsc-bank.webp"/></div><div class="wk-logo"><img alt="UCO Bank" decoding="async" src="images/logos/uco-bank.webp"/></div><div class="wk-logo"><img alt="KIMS Hospitals" decoding="async" src="images/logos/kims-hospitals.webp"/></div><div class="wk-logo"><img alt="GIPS" decoding="async" src="images/logos/gips.webp"/></div><div class="wk-logo"><img alt="KD Hospital" decoding="async" src="images/logos/kd-hospital.webp"/></div></div><div aria-hidden="true" class="wk-group"><div class="wk-logo"><img alt="Equilym" decoding="async" src="images/logos/equilym.webp"/></div><div class="wk-logo"><img alt="NIPER" decoding="async" src="images/logos/niper.webp"/></div><div class="wk-logo"><img alt="GLS University" decoding="async" src="images/logos/gls-university.webp"/></div><div class="wk-logo"><img alt="LJ University" decoding="async" src="images/logos/lj-university.webp"/></div><div class="wk-logo"><img alt="NIFT" decoding="async" src="images/logos/nift.webp"/></div><div class="wk-logo"><img alt="Artem Health Tech" decoding="async" src="images/logos/artem-health-tech.webp"/></div><div class="wk-logo"><img alt="Bhakti Roots" decoding="async" src="images/logos/bhakti-roots.webp"/></div><div class="wk-logo"><img alt="Radhaji" decoding="async" src="images/logos/radhaji.webp"/></div><div class="wk-logo"><img alt="Institute for Plasma Research" decoding="async" src="images/logos/institute-for-plasma-research.webp"/></div><div class="wk-logo"><img alt="GSC Bank" decoding="async" src="images/logos/gsc-bank.webp"/></div><div class="wk-logo"><img alt="UCO Bank" decoding="async" src="images/logos/uco-bank.webp"/></div><div class="wk-logo"><img alt="KIMS Hospitals" decoding="async" src="images/logos/kims-hospitals.webp"/></div><div class="wk-logo"><img alt="GIPS" decoding="async" src="images/logos/gips.webp"/></div><div class="wk-logo"><img alt="KD Hospital" decoding="async" src="images/logos/kd-hospital.webp"/></div></div></div></div><div aria-label="Organisation logos" class="wk-row" tabindex="0"><div class="wk-track"><div class="wk-group"><div class="wk-logo"><img alt="HCG Hospitals" decoding="async" src="images/logos/hcg-hospitals.webp"/></div><div class="wk-logo"><img alt="Zydus Hospitals" decoding="async" src="images/logos/zydus-hospitals.webp"/></div><div class="wk-logo"><img alt="ADC Bank" decoding="async" src="images/logos/adc-bank.webp"/></div><div class="wk-logo"><img alt="Analog Devices" decoding="async" src="images/logos/analog-devices.webp"/></div><div class="wk-logo"><img alt="RITA" decoding="async" src="images/logos/rita.webp"/></div><div class="wk-logo"><img alt="AMA" decoding="async" src="images/logos/ama.webp"/></div><div class="wk-logo"><img alt="Sarthak Satvik" decoding="async" src="images/logos/sarthak-satvik.webp"/></div><div class="wk-logo"><img alt="SGVP Hospital" decoding="async" src="images/logos/sgvp-hospital.webp"/></div><div class="wk-logo"><img alt="Star Hospital" decoding="async" src="images/logos/star-hospital.webp"/></div><div class="wk-logo"><img alt="Aashka Hospital" decoding="async" src="images/logos/aashka-hospital.webp"/></div><div class="wk-logo"><img alt="ING" decoding="async" src="images/logos/ing.webp"/></div><div class="wk-logo"><img alt="Odhav Industries Association" decoding="async" src="images/logos/odhav-industries-association.webp"/></div><div class="wk-logo"><img alt="California State University San Bernardino" decoding="async" src="images/logos/california-state-university-san-bernardino.webp"/></div><div class="wk-logo"><img alt="BCCI" decoding="async" src="images/logos/bcci.webp"/></div></div><div aria-hidden="true" class="wk-group"><div class="wk-logo"><img alt="HCG Hospitals" decoding="async" src="images/logos/hcg-hospitals.webp"/></div><div class="wk-logo"><img alt="Zydus Hospitals" decoding="async" src="images/logos/zydus-hospitals.webp"/></div><div class="wk-logo"><img alt="ADC Bank" decoding="async" src="images/logos/adc-bank.webp"/></div><div class="wk-logo"><img alt="Analog Devices" decoding="async" src="images/logos/analog-devices.webp"/></div><div class="wk-logo"><img alt="RITA" decoding="async" src="images/logos/rita.webp"/></div><div class="wk-logo"><img alt="AMA" decoding="async" src="images/logos/ama.webp"/></div><div class="wk-logo"><img alt="Sarthak Satvik" decoding="async" src="images/logos/sarthak-satvik.webp"/></div><div class="wk-logo"><img alt="SGVP Hospital" decoding="async" src="images/logos/sgvp-hospital.webp"/></div><div class="wk-logo"><img alt="Star Hospital" decoding="async" src="images/logos/star-hospital.webp"/></div><div class="wk-logo"><img alt="Aashka Hospital" decoding="async" src="images/logos/aashka-hospital.webp"/></div><div class="wk-logo"><img alt="ING" decoding="async" src="images/logos/ing.webp"/></div><div class="wk-logo"><img alt="Odhav Industries Association" decoding="async" src="images/logos/odhav-industries-association.webp"/></div><div class="wk-logo"><img alt="California State University San Bernardino" decoding="async" src="images/logos/california-state-university-san-bernardino.webp"/></div><div class="wk-logo"><img alt="BCCI" decoding="async" src="images/logos/bcci.webp"/></div></div></div></div><div class="max-w-7xl mx-auto px-6 mt-8"><p class="font-mono text-xs">28 organisations · Professional associations and experience; not necessarily direct clients.</p><svg aria-hidden="true" viewbox="0 0 1000 60" width="100%"><path d="M0 45 Q250 -20 500 40 T1000 12" fill="none" stroke="#7FAD3D" stroke-width="3"></path><path d="M0 58 Q250 0 500 53 T1000 25" fill="none" stroke="#FFD522" stroke-width="3"></path></svg></div></section>
+</main>
+<div class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[9200] hidden bg-wyellow text-charcoal border-2 border-charcoal shadow-[5px_5px_0_#343536] px-5 py-3 rounded-2xl font-mono text-xs sm:text-sm font-bold" id="toastBanner">Your email draft is ready. Send it from your email application.</div>
+<footer class="bg-charcoal text-cream py-12 sm:py-16">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+<div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-8 pb-8 border-b-2 border-cream/20">
+<a aria-label="Wizzokraft Solutions Home" class="official-footer-logo" href="#home">
+<img alt="Wizzokraft Solutions" class="h-11 w-auto official-wordmark" src="images/wizzokraft-logo.webp" style="object-fit:contain; width:auto;"/>
+</a>
+<div class="flex flex-wrap gap-x-6 gap-y-2 font-mono text-xs font-bold uppercase text-cream/80">
+<a class="hover:text-wyellow transition-colors" href="services.html">Services</a>
+<a class="hover:text-wyellow transition-colors" href="services.html#skills">Skills</a>
+<a class="hover:text-wyellow transition-colors" href="about.html">Our Story</a>
+<a class="hover:text-wyellow transition-colors" href="about.html#ceo">CEO</a>
+<a class="hover:text-wyellow transition-colors" href="about.html#team">Our Team</a>
+<a class="hover:text-wyellow transition-colors" href="projects.html">Projects</a>
+<a class="hover:text-wyellow transition-colors" href="projects.html#sectors">Sectors</a>
+<a class="hover:text-wyellow transition-colors" href="assessment.html">Entrepreneurial Assessment</a>
+<a class="hover:text-wyellow transition-colors" href="contact.html">Let's Talk</a>
+</div>
+<button class="tactile-btn bg-wyellow text-charcoal font-mono text-xs font-bold px-4 py-2.5 rounded-full" data-magnetic="" id="backToTopBtn" type="button">
+          TOP ↑
+        </button>
+</div>
+<div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+<p class="footer-statement font-display font-extrabold text-cream">WE DONT FOLLOW THE BOX WE THINK OUT OF IT</p>
+<p class="font-mono text-xs text-cream/65 shrink-0">
+          © <span id="yearNow"></span> Wizzokraft Solutions, Ahmedabad.
+        </p>
+</div>
+</div>
+</footer>
+<script src="js/main.js"></script>
+</body>
+</html>

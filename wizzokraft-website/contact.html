@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Let's Talk — Wizzokraft Solutions</title>
+<meta content="Contact Wizzokraft Solutions in Ahmedabad to discuss your project or book a 30-minute call." name="description"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&amp;family=Space+Mono:ital,wght@0,400;0,700;1,400&amp;family=Syne:wght@700;800&amp;display=swap" rel="stylesheet"/>
+<link href="css/style.css" rel="stylesheet"/>
+<link href="css/tailwind.css" rel="stylesheet"/>
+</head>
+<body class="antialiased selection:bg-wyellow selection:text-charcoal relative">
+<canvas class="fixed inset-0 pointer-events-none z-[8600]" id="particleCanvas"></canvas>
+<div aria-hidden="true" class="hidden xl:flex fixed right-3 top-24 bottom-8 w-8 pointer-events-none z-30 flex-col items-center">
+<svg class="w-full h-full overflow-visible" preserveaspectratio="none" viewbox="0 0 32 600">
+<path d="M16 0 C 27 75, 5 150, 16 225 C 27 300, 5 375, 16 450 C 27 525, 16 565, 16 600" fill="none" opacity="0.22" stroke="#343536" stroke-dasharray="4 6" stroke-width="1.5"></path>
+<path d="M16 0 C 27 75, 5 150, 16 225 C 27 300, 5 375, 16 450 C 27 525, 16 565, 16 600" fill="none" id="thinkingThreadPath" stroke="#7FAD3D" stroke-linecap="round" stroke-width="3.5"></path>
+<circle cx="16" cy="10" fill="#FAF9F3" r="3.5" stroke="#343536" stroke-width="1.5"></circle>
+<circle cx="16" cy="115" fill="#FAF9F3" r="3.5" stroke="#343536" stroke-width="1.5"></circle>
+<circle cx="16" cy="225" fill="#FAF9F3" r="3.5" stroke="#343536" stroke-width="1.5"></circle>
+<circle cx="16" cy="340" fill="#FAF9F3" r="3.5" stroke="#343536" stroke-width="1.5"></circle>
+<circle cx="16" cy="450" fill="#FAF9F3" r="3.5" stroke="#343536" stroke-width="1.5"></circle>
+<circle cx="16" cy="585" fill="#FAF9F3" r="3.5" stroke="#343536" stroke-width="1.5"></circle>
+<circle cx="16" cy="0" fill="#FFD522" id="threadBead" r="6" stroke="#343536" stroke-width="2"></circle>
+</svg>
+</div>
+<header class="sticky top-0 z-50 bg-cream/95 backdrop-blur-md border-b-2 border-charcoal">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex items-center justify-between h-20 gap-3">
+<a aria-label="Wizzokraft Solutions Home" class="flex items-center group focus:outline-none shrink-0" href="index.html">
+<img alt="Wizzokraft Solutions" class="h-9 sm:h-11 w-auto transition-transform duration-200 group-hover:-rotate-1 official-wordmark" src="images/wizzokraft-logo.webp" style="object-fit:contain; width:auto;"/>
+</a>
+<!-- Page navigation -->
+<nav aria-label="Main" class="hidden lg:flex items-center gap-0.5">
+<a class="px-3 py-2 rounded-full font-bold text-sm transition-colors hover:bg-sage" href="index.html">Home</a>
+<a class="px-3 py-2 rounded-full font-bold text-sm transition-colors hover:bg-sage" href="services.html">Services</a>
+<a class="px-3 py-2 rounded-full font-bold text-sm transition-colors hover:bg-sage" href="about.html">Our Story</a>
+<a class="px-3 py-2 rounded-full font-bold text-sm transition-colors hover:bg-sage" href="projects.html">Projects</a>
+<a class="px-3 py-2 rounded-full font-bold text-sm transition-colors hover:bg-sage" href="assessment.html">Assessment</a>
+</nav>
+<div class="flex items-center gap-2 sm:gap-3">
+<button aria-pressed="false" class="hidden md:inline-flex lg:hidden xl:inline-flex items-center gap-1.5 px-3 py-2 rounded-full border-2 border-charcoal bg-cream hover:bg-sage font-mono text-[11px] font-bold transition-colors" id="soundToggleBtn" type="button">
+<span class="w-2 h-2 rounded-full bg-charcoal/40" id="soundDot"></span>
+<span id="soundLabel">♪ SOUND: OFF</span>
+</button>
+<button aria-pressed="false" class="hidden sm:inline-flex lg:hidden xl:inline-flex items-center gap-1.5 px-3 py-2 rounded-full border-2 border-charcoal bg-cream hover:bg-sage font-mono text-[11px] font-bold transition-colors" id="rhythmToggleBtn" type="button">
+<span class="w-2 h-2 rounded-full bg-wgreen" id="rhythmDot"></span>
+<span id="rhythmLabel">RHYTHM: FLUID</span>
+</button>
+<a class="roll-trigger hidden sm:inline-flex items-center gap-2 tactile-btn bg-wyellow text-charcoal font-bold text-xs sm:text-sm px-4 sm:px-5 py-2.5 rounded-full" data-magnetic="" href="#contact">
+<span class="roll-text-wrap" data-text="Let's Talk">
+<span class="roll-text-inner">Let's Talk</span>
+</span>
+<span aria-hidden="true">↗</span>
+</a>
+<button aria-controls="trionnMenuOverlay" aria-expanded="false" class="roll-trigger tactile-btn bg-charcoal text-cream hover:bg-wgreen hover:text-charcoal font-mono font-bold text-xs sm:text-sm px-4 sm:px-5 py-2.5 rounded-full inline-flex items-center gap-2.5" data-magnetic="" id="openMenuBtn" type="button">
+<span class="roll-text-wrap" data-text="MENU">
+<span class="roll-text-inner">MENU</span>
+</span>
+<span aria-hidden="true" class="flex flex-col gap-1 w-4">
+<span class="block h-0.5 w-full bg-current rounded"></span>
+<span class="block h-0.5 w-3 bg-current rounded ml-auto"></span>
+</span>
+</button>
+</div>
+</div>
+</div>
+</header>
+<div aria-label="Site Navigation" aria-modal="true" id="trionnMenuOverlay" role="dialog">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 min-h-screen flex flex-col justify-between">
+<div class="flex items-center justify-between border-b-2 border-cream/20 pb-5">
+<div class="flex items-center gap-3">
+<img alt="Wizzokraft original spiral emblem" class="w-9 h-9 official-emblem" src="images/wizzokraft-emblem.webp"/>
+<span class="hidden sm:inline font-mono text-xs sm:text-sm font-bold tracking-widest uppercase text-wyellow">
+            THE WIZZOKRAFT UNIVERSE
+          </span>
+</div>
+<div class="flex items-center gap-2.5">
+<button class="whitespace-nowrap md:hidden lg:inline-block xl:hidden px-3 py-2 rounded-full border-2 border-cream/40 font-mono text-[11px] font-bold text-cream" id="soundToggleMenu" type="button">
+            ♪ SOUND: OFF
+          </button>
+<button class="sm:hidden lg:inline-block xl:hidden px-3 py-2 rounded-full border-2 border-cream/40 font-mono text-[11px] font-bold text-wyellow" id="rhythmToggleMenu" type="button">
+            FLUID
+          </button>
+<button class="whitespace-nowrap tactile-btn bg-wyellow text-charcoal font-mono font-bold text-xs sm:text-sm px-5 py-2.5 rounded-full" id="closeMenuBtn" type="button">
+            CLOSE ×
+          </button>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-10 py-8 sm:py-12 items-start">
+<nav aria-label="Full-Screen Menu Links" class="lg:col-span-7 flex flex-col gap-2.5 sm:gap-3">
+<a class="menu-nav-link menu-link-item roll-trigger group flex items-baseline gap-4 font-display font-extrabold text-3xl sm:text-5xl hover:text-wyellow" href="index.html">
+<span class="font-mono text-xs sm:text-sm text-wgreen">01</span>
+<span class="roll-text-wrap" data-text="Home"><span class="roll-text-inner">Home</span></span>
+</a>
+<a class="menu-nav-link menu-link-item roll-trigger group flex items-baseline gap-4 font-display font-extrabold text-3xl sm:text-5xl hover:text-wyellow" href="services.html">
+<span class="font-mono text-xs sm:text-sm text-wgreen">02</span>
+<span class="roll-text-wrap" data-text="Services"><span class="roll-text-inner">Services</span></span>
+</a>
+<a class="menu-nav-link menu-link-item roll-trigger group flex items-baseline gap-4 font-display font-extrabold text-3xl sm:text-5xl hover:text-wyellow" href="about.html">
+<span class="font-mono text-xs sm:text-sm text-wgreen">03</span>
+<span class="roll-text-wrap" data-text="Our Story"><span class="roll-text-inner">Our Story</span></span>
+</a>
+<a class="menu-nav-link menu-link-item roll-trigger group flex items-baseline gap-4 font-display font-extrabold text-3xl sm:text-5xl hover:text-wyellow" href="projects.html">
+<span class="font-mono text-xs sm:text-sm text-wgreen">04</span>
+<span class="roll-text-wrap" data-text="Projects"><span class="roll-text-inner">Projects</span></span>
+</a>
+<a class="menu-nav-link menu-link-item roll-trigger group flex items-baseline gap-4 font-display font-extrabold text-3xl sm:text-5xl hover:text-wyellow" href="assessment.html">
+<span class="font-mono text-xs sm:text-sm text-wgreen">05</span>
+<span class="roll-text-wrap" data-text="Entrepreneurial Assessment"><span class="roll-text-inner">Entrepreneurial Assessment</span></span>
+</a>
+<div class="pt-4 menu-link-item flex flex-wrap gap-3">
+<a class="menu-nav-link inline-flex items-center gap-2.5 px-5 py-3 rounded-2xl bg-wyellow text-charcoal font-display font-extrabold text-base sm:text-lg border-2 border-cream hover:bg-wgreen transition-colors" aria-current="page" href="contact.html">
+<span>Let's Talk</span>
+<span aria-hidden="true">↗</span>
+</a>
+<a class="menu-nav-link inline-flex items-center gap-2.5 px-5 py-3 rounded-2xl bg-wyellow text-charcoal font-display font-extrabold text-base sm:text-lg border-2 border-cream hover:bg-wgreen transition-colors" href="about.html#ceo">
+<span>✦ Meet Our CEO</span>
+<span>→</span>
+</a>
+</div>
+</nav>
+<div class="lg:col-span-5 space-y-6 lg:border-l-2 lg:border-cream/20 lg:pl-10">
+<div class="space-y-2">
+<span class="font-mono text-xs font-bold uppercase tracking-widest text-wyellow">Business Enquiry</span>
+<a class="block font-display font-bold text-xl sm:text-2xl hover:text-wyellow transition-colors break-all" href="mailto:wizzokrafts@gmail.com">
+              wizzokrafts@gmail.com
+            </a>
+<a class="block font-mono text-base text-cream/85 hover:text-wgreen transition-colors" href="tel:+917874611555">
+              +91 78746 11555
+            </a>
+</div>
+<div class="space-y-2 pt-4 border-t border-cream/20">
+<span class="font-mono text-xs font-bold uppercase tracking-widest text-wgreen">CEO Direct</span>
+<p class="font-display font-bold text-lg">Samrendra Srivastava</p>
+<a class="inline-flex items-center gap-2 font-mono text-base text-wyellow hover:underline" href="https://wa.me/919909956777?text=Hi%20Samrendra%2C%20I%20would%20like%20to%20book%20a%2030-minute%20call%20with%20Wizzokraft%20Solutions." rel="noopener noreferrer" target="_blank">
+              +91 99099 56777 (Book 30-Min Call ↗)
+            </a>
+</div>
+<div class="space-y-2 pt-4 border-t border-cream/20">
+<span class="font-mono text-xs font-bold uppercase tracking-widest text-cream/65">Socials</span>
+<div class="flex flex-wrap gap-3 pt-1">
+<a class="px-4 py-2 rounded-full border-2 border-cream/40 hover:border-wyellow hover:text-wyellow font-mono text-xs font-bold transition-colors" href="https://instagram.com/wizzokraft" rel="noopener noreferrer" target="_blank">
+                Instagram @wizzokraft
+              </a>
+<a class="px-4 py-2 rounded-full border-2 border-cream/40 hover:border-wgreen hover:text-wgreen font-mono text-xs font-bold transition-colors" href="https://www.linkedin.com/in/samrendra-srivastava-2404b319" rel="noopener noreferrer" target="_blank">
+                LinkedIn: Samrendra Srivastava
+              </a>
+</div>
+</div>
+<div class="pt-4 border-t border-cream/20 flex items-center justify-between gap-4">
+<div>
+<span class="block font-mono text-[10px] uppercase tracking-widest text-cream/60">Ahmedabad, India</span>
+<span class="font-mono text-sm font-bold text-wyellow" id="menuLiveClock">LOADING IST...</span>
+</div>
+<img alt="Wizzokraft original spiral emblem" class="w-16 h-16 orbit-text-ring shrink-0 official-emblem" src="images/wizzokraft-emblem.webp"/>
+</div>
+</div>
+</div>
+<div class="border-t-2 border-cream/20 pt-4 flex flex-wrap items-center justify-between gap-3 font-mono text-xs text-cream/60">
+<span>C-707, PNTC, Satellite, Ahmedabad – 380015</span>
+<span class="text-wyellow font-bold">WE DONT FOLLOW THE BOX WE THINK OUT OF IT</span>
+</div>
+</div>
+</div>
+<main>
+<section class="py-16 sm:py-24 bg-cream border-b-2 border-charcoal" id="contact">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="reveal-el section-head">
+<span class="section-badge">
+            LET'S TALK
+          </span>
+<h1 class="font-display font-extrabold text-charcoal section-title">
+            LET'S TALK.
+          </h1>
+<p class="font-display font-bold text-xl sm:text-2xl text-charcoal mt-2">
+            BRING THE CHALLENGE. WE'LL BRING FRESH THINKING.
+          </p>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-7 mb-10">
+<a class="reveal-el tactile-card bg-sage rounded-3xl flex flex-col justify-between" href="#trionnInquiryForm">
+<div><h2 class="font-display font-extrabold text-lg leading-snug mb-2">Discuss Your Project</h2>
+<p class="text-base">Connect with our team to discuss your business ideas, challenges and growth opportunities.</p></div>
+<span class="font-mono text-xs font-bold uppercase mt-5">Send an enquiry ↓</span>
+</a>
+<a class="reveal-el tactile-card bg-sage rounded-3xl flex flex-col justify-between" href="https://wa.me/919909956777?text=Hi%20Samrendra%2C%20I%20would%20like%20to%20book%20a%2030-minute%20call%20with%20Wizzokraft%20Solutions." rel="noopener noreferrer" target="_blank">
+<div><h2 class="font-display font-extrabold text-lg leading-snug mb-2">Book Your Appointment</h2>
+<p class="text-base">Schedule a personalised consultation with our experts.</p></div>
+<span class="font-mono text-xs font-bold uppercase mt-5">Book a 30-Minute Call ↗</span>
+</a>
+<a class="reveal-el tactile-card bg-sage rounded-3xl flex flex-col justify-between" href="assessment.html">
+<div><h2 class="font-display font-extrabold text-lg leading-snug mb-2">Entrepreneurial Assessment</h2>
+<p class="text-base">Discover your entrepreneurial potential through our structured self-assessment tools.</p></div>
+<span class="font-mono text-xs font-bold uppercase mt-5">Begin your assessment →</span>
+</a>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-stretch">
+<div class="lg:col-span-7 reveal-el">
+<div class="tactile-card bg-sage rounded-3xl h-full">
+<form class="space-y-4" id="trionnInquiryForm" novalidate="">
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<div>
+<label class="block font-mono text-xs font-bold uppercase mb-1.5" for="inqName">Your Name</label>
+<input class="w-full px-4 py-3.5 rounded-xl bg-cream border-2 border-charcoal focus:outline-none font-medium focus:ring-2 focus:ring-wgreen" id="inqName" placeholder="Enter your name" required="" type="text"/>
+</div>
+<div>
+<label class="block font-mono text-xs font-bold uppercase mb-1.5" for="inqEmail">Email Address</label>
+<input class="w-full px-4 py-3.5 rounded-xl bg-cream border-2 border-charcoal focus:outline-none font-medium focus:ring-2 focus:ring-wgreen" id="inqEmail" placeholder="Enter a valid email" required="" type="email"/>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<div>
+<label class="block font-mono text-xs font-bold uppercase mb-1.5" for="inqService">Service</label>
+<select class="w-full px-4 py-3.5 rounded-xl bg-cream border-2 border-charcoal focus:outline-none font-semibold focus:ring-2 focus:ring-wgreen" id="inqService">
+<option value="">Select a service</option>
+<option>Business Consultation</option>
+<option>Communication Consultation</option>
+<option>1-to-1 Strategic Mentoring</option>
+<option>Training &amp; Development</option>
+<option>Pre-IPO / Brand Positioning</option>
+<option>Something Else</option>
+</select>
+</div>
+<div>
+<label class="block font-mono text-xs font-bold uppercase mb-1.5" for="inqBudget">Engagement / Budget</label>
+<select class="w-full px-4 py-3.5 rounded-xl bg-cream border-2 border-charcoal focus:outline-none font-semibold focus:ring-2 focus:ring-wgreen" id="inqBudget">
+<option value="">Select engagement / budget</option>
+<option>Exploratory / Advisory</option>
+<option>Project-Based Consultation</option>
+<option>Monthly Strategic Mentoring</option>
+<option>Corporate Training Workshop</option>
+<option>Not sure yet</option>
+</select>
+</div>
+</div>
+<div>
+<label class="block font-mono text-xs font-bold uppercase mb-1.5" for="inqBrief">Project Brief</label>
+<textarea class="w-full px-4 py-3.5 rounded-xl bg-cream border-2 border-charcoal focus:outline-none font-medium focus:ring-2 focus:ring-wgreen" id="inqBrief" placeholder="Tell us about your challenge..." required="" rows="7"></textarea>
+</div>
+<p class="hidden font-mono text-xs font-bold bg-wyellow border-2 border-charcoal rounded-xl px-4 py-2.5 text-charcoal" id="inqError">
+                  Please enter your name, a valid email, and a short note about your challenge.
+                </p>
+<div class="flex flex-wrap items-center gap-3.5 pt-2">
+<button class="roll-trigger tactile-btn bg-charcoal text-cream hover:bg-wgreen hover:text-charcoal font-bold text-sm sm:text-base px-6 py-3.5 rounded-2xl" data-magnetic="" type="submit">
+<span class="roll-text-wrap" data-text="Open Email Draft"><span class="roll-text-inner">Open Email Draft</span></span>
+</button>
+<span class="font-mono text-xs font-bold uppercase text-charcoal/60">or</span>
+<a class="roll-trigger tactile-btn bg-wyellow text-charcoal font-bold text-sm sm:text-base px-6 py-3.5 rounded-2xl inline-flex items-center gap-2" data-magnetic="" href="https://wa.me/919909956777?text=Hi%20Samrendra%2C%20I%20would%20like%20to%20book%20a%2030-minute%20call%20with%20Wizzokraft%20Solutions." rel="noopener noreferrer" target="_blank">
+<span class="roll-text-wrap" data-text="Book a 30-Minute Call"><span class="roll-text-inner">Book a 30-Minute Call</span></span>
+<span aria-hidden="true">↗</span>
+</a>
+</div>
+<p class="pt-3 font-mono text-xs text-charcoal/75">
+                  Prefer email?
+                  <a class="font-bold text-charcoal underline decoration-wgreen decoration-2 hover:text-wgreen" href="mailto:wizzokrafts@gmail.com">
+                    wizzokrafts@gmail.com
+                  </a>
+</p>
+</form>
+<div class="hidden text-center py-8 space-y-4" id="inqSuccess">
+<div class="inline-block bg-wyellow text-charcoal border-2 border-charcoal px-6 py-2.5 rounded-2xl font-display font-extrabold text-2xl shadow-[4px_4px_0_#343536] stamp-slam">
+                  EMAIL DRAFT OPENED!
+                </div>
+<p class="text-base font-semibold text-charcoal/85 max-w-md mx-auto">
+                  Thank you! Please press send in your email app so your enquiry reaches us. Need an immediate slot? Book a 30-minute call directly with Samrendra at <span class="font-mono font-bold">+91 99099 56777</span>.
+                </p>
+<div class="flex flex-wrap justify-center gap-3 pt-2">
+<button class="tactile-btn bg-cream text-charcoal font-mono text-xs font-bold px-5 py-2.5 rounded-xl" id="inqResetBtn" type="button">
+                    Send Another Inquiry
+                  </button>
+<a class="tactile-btn bg-wyellow text-charcoal font-mono text-xs font-bold px-5 py-2.5 rounded-xl" href="https://wa.me/919909956777" rel="noopener noreferrer" target="_blank">
+                    Book a 30-Minute Call ↗
+                  </a>
+</div>
+</div>
+</div>
+</div>
+<div class="lg:col-span-5 space-y-5 reveal-el">
+<div class="tactile-card bg-sage rounded-3xl p-6 space-y-2">
+<span class="font-mono text-xs font-bold uppercase tracking-wider text-charcoal">COMPANY CONTACT</span>
+<p class="font-display font-extrabold text-xl">Wizzokraft Solutions</p>
+<div class="space-y-1 text-sm font-medium pt-1">
+<p>Phone: <a class="font-mono font-bold hover:text-wgreen" href="tel:+917874611555">+91 78746 11555</a></p>
+<p>Email: <a class="font-bold hover:text-wgreen break-all" href="mailto:wizzokrafts@gmail.com">wizzokrafts@gmail.com</a></p>
+<p>Instagram: <a class="font-mono font-bold text-charcoal hover:underline underline decoration-wgreen decoration-2" href="https://instagram.com/wizzokraft" rel="noopener noreferrer" target="_blank">@wizzokraft</a></p>
+</div>
+</div>
+<div class="tactile-card bg-sage rounded-3xl p-6 space-y-2">
+<span class="font-mono text-xs font-bold uppercase tracking-wider text-charcoal">CEO CONTACT</span>
+<p class="font-display font-extrabold text-xl">Samrendra Srivastava</p>
+<p class="font-mono text-xs text-charcoal/70">CEO &amp; Strategic Mentor</p>
+<div class="space-y-1 text-sm font-medium pt-1">
+<p>Phone: <a class="font-mono font-bold hover:text-wgreen" href="tel:+919909956777">+91 99099 56777</a></p>
+<p>Email: <a class="font-bold hover:text-wgreen break-all" href="mailto:samrendra.mail@gmail.com">samrendra.mail@gmail.com</a></p>
+<p>LinkedIn: <a class="font-bold text-charcoal hover:underline underline decoration-wgreen decoration-2" href="https://www.linkedin.com/in/samrendra-srivastava-2404b319" rel="noopener noreferrer" target="_blank">Samrendra Srivastava</a></p>
+</div>
+</div>
+<div class="tactile-card bg-sage rounded-3xl p-6 space-y-3">
+<span class="font-mono text-xs font-bold uppercase tracking-wider text-charcoal">FIND US</span>
+<p class="text-sm sm:text-base font-medium leading-relaxed text-charcoal/95">
+                C-707, Prahlad Nagar Trade Center (PNTC), Radio Mirchi Road, Near Shyamal Cross Road, Satellite, Ahmedabad – 380015, Gujarat, India.
+              </p>
+<a class="inline-flex items-center gap-2 tactile-btn bg-wyellow text-charcoal font-mono text-xs font-bold px-4 py-2.5 rounded-xl" href="https://www.google.com/maps/search/?api=1&amp;query=Prahlad+Nagar+Trade+Center+PNTC+Satellite+Ahmedabad+380015" rel="noopener noreferrer" target="_blank">
+                Get Directions ↗
+              </a>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="wk-universe" id="brand-universe"><div class="max-w-7xl mx-auto px-6 lg:px-8 mb-12"><span class="section-badge">THE WIZZOKRAFT UNIVERSE</span><h2 class="font-display font-extrabold section-title">DIFFERENT WORLDS. SHARED JOURNEYS.</h2><p>Professional associations and experience across industries.</p><button aria-pressed="false" class="tactile-btn rounded-full px-5 py-2 mt-6 font-mono text-xs" data-pause="" type="button">Pause motion</button></div><div aria-label="Organisation logos" class="wk-row" tabindex="0"><div class="wk-track"><div class="wk-group"><div class="wk-logo"><img alt="Equilym" decoding="async" src="images/logos/equilym.webp"/></div><div class="wk-logo"><img alt="NIPER" decoding="async" src="images/logos/niper.webp"/></div><div class="wk-logo"><img alt="GLS University" decoding="async" src="images/logos/gls-university.webp"/></div><div class="wk-logo"><img alt="LJ University" decoding="async" src="images/logos/lj-university.webp"/></div><div class="wk-logo"><img alt="NIFT" decoding="async" src="images/logos/nift.webp"/></div><div class="wk-logo"><img alt="Artem Health Tech" decoding="async" src="images/logos/artem-health-tech.webp"/></div><div class="wk-logo"><img alt="Bhakti Roots" decoding="async" src="images/logos/bhakti-roots.webp"/></div><div class="wk-logo"><img alt="Radhaji" decoding="async" src="images/logos/radhaji.webp"/></div><div class="wk-logo"><img alt="Institute for Plasma Research" decoding="async" src="images/logos/institute-for-plasma-research.webp"/></div><div class="wk-logo"><img alt="GSC Bank" decoding="async" src="images/logos/gsc-bank.webp"/></div><div class="wk-logo"><img alt="UCO Bank" decoding="async" src="images/logos/uco-bank.webp"/></div><div class="wk-logo"><img alt="KIMS Hospitals" decoding="async" src="images/logos/kims-hospitals.webp"/></div><div class="wk-logo"><img alt="GIPS" decoding="async" src="images/logos/gips.webp"/></div><div class="wk-logo"><img alt="KD Hospital" decoding="async" src="images/logos/kd-hospital.webp"/></div></div><div aria-hidden="true" class="wk-group"><div class="wk-logo"><img alt="Equilym" decoding="async" src="images/logos/equilym.webp"/></div><div class="wk-logo"><img alt="NIPER" decoding="async" src="images/logos/niper.webp"/></div><div class="wk-logo"><img alt="GLS University" decoding="async" src="images/logos/gls-university.webp"/></div><div class="wk-logo"><img alt="LJ University" decoding="async" src="images/logos/lj-university.webp"/></div><div class="wk-logo"><img alt="NIFT" decoding="async" src="images/logos/nift.webp"/></div><div class="wk-logo"><img alt="Artem Health Tech" decoding="async" src="images/logos/artem-health-tech.webp"/></div><div class="wk-logo"><img alt="Bhakti Roots" decoding="async" src="images/logos/bhakti-roots.webp"/></div><div class="wk-logo"><img alt="Radhaji" decoding="async" src="images/logos/radhaji.webp"/></div><div class="wk-logo"><img alt="Institute for Plasma Research" decoding="async" src="images/logos/institute-for-plasma-research.webp"/></div><div class="wk-logo"><img alt="GSC Bank" decoding="async" src="images/logos/gsc-bank.webp"/></div><div class="wk-logo"><img alt="UCO Bank" decoding="async" src="images/logos/uco-bank.webp"/></div><div class="wk-logo"><img alt="KIMS Hospitals" decoding="async" src="images/logos/kims-hospitals.webp"/></div><div class="wk-logo"><img alt="GIPS" decoding="async" src="images/logos/gips.webp"/></div><div class="wk-logo"><img alt="KD Hospital" decoding="async" src="images/logos/kd-hospital.webp"/></div></div></div></div><div aria-label="Organisation logos" class="wk-row" tabindex="0"><div class="wk-track"><div class="wk-group"><div class="wk-logo"><img alt="HCG Hospitals" decoding="async" src="images/logos/hcg-hospitals.webp"/></div><div class="wk-logo"><img alt="Zydus Hospitals" decoding="async" src="images/logos/zydus-hospitals.webp"/></div><div class="wk-logo"><img alt="ADC Bank" decoding="async" src="images/logos/adc-bank.webp"/></div><div class="wk-logo"><img alt="Analog Devices" decoding="async" src="images/logos/analog-devices.webp"/></div><div class="wk-logo"><img alt="RITA" decoding="async" src="images/logos/rita.webp"/></div><div class="wk-logo"><img alt="AMA" decoding="async" src="images/logos/ama.webp"/></div><div class="wk-logo"><img alt="Sarthak Satvik" decoding="async" src="images/logos/sarthak-satvik.webp"/></div><div class="wk-logo"><img alt="SGVP Hospital" decoding="async" src="images/logos/sgvp-hospital.webp"/></div><div class="wk-logo"><img alt="Star Hospital" decoding="async" src="images/logos/star-hospital.webp"/></div><div class="wk-logo"><img alt="Aashka Hospital" decoding="async" src="images/logos/aashka-hospital.webp"/></div><div class="wk-logo"><img alt="ING" decoding="async" src="images/logos/ing.webp"/></div><div class="wk-logo"><img alt="Odhav Industries Association" decoding="async" src="images/logos/odhav-industries-association.webp"/></div><div class="wk-logo"><img alt="California State University San Bernardino" decoding="async" src="images/logos/california-state-university-san-bernardino.webp"/></div><div class="wk-logo"><img alt="BCCI" decoding="async" src="images/logos/bcci.webp"/></div></div><div aria-hidden="true" class="wk-group"><div class="wk-logo"><img alt="HCG Hospitals" decoding="async" src="images/logos/hcg-hospitals.webp"/></div><div class="wk-logo"><img alt="Zydus Hospitals" decoding="async" src="images/logos/zydus-hospitals.webp"/></div><div class="wk-logo"><img alt="ADC Bank" decoding="async" src="images/logos/adc-bank.webp"/></div><div class="wk-logo"><img alt="Analog Devices" decoding="async" src="images/logos/analog-devices.webp"/></div><div class="wk-logo"><img alt="RITA" decoding="async" src="images/logos/rita.webp"/></div><div class="wk-logo"><img alt="AMA" decoding="async" src="images/logos/ama.webp"/></div><div class="wk-logo"><img alt="Sarthak Satvik" decoding="async" src="images/logos/sarthak-satvik.webp"/></div><div class="wk-logo"><img alt="SGVP Hospital" decoding="async" src="images/logos/sgvp-hospital.webp"/></div><div class="wk-logo"><img alt="Star Hospital" decoding="async" src="images/logos/star-hospital.webp"/></div><div class="wk-logo"><img alt="Aashka Hospital" decoding="async" src="images/logos/aashka-hospital.webp"/></div><div class="wk-logo"><img alt="ING" decoding="async" src="images/logos/ing.webp"/></div><div class="wk-logo"><img alt="Odhav Industries Association" decoding="async" src="images/logos/odhav-industries-association.webp"/></div><div class="wk-logo"><img alt="California State University San Bernardino" decoding="async" src="images/logos/california-state-university-san-bernardino.webp"/></div><div class="wk-logo"><img alt="BCCI" decoding="async" src="images/logos/bcci.webp"/></div></div></div></div><div class="max-w-7xl mx-auto px-6 mt-8"><p class="font-mono text-xs">28 organisations · Professional associations and experience; not necessarily direct clients.</p><svg aria-hidden="true" viewbox="0 0 1000 60" width="100%"><path d="M0 45 Q250 -20 500 40 T1000 12" fill="none" stroke="#7FAD3D" stroke-width="3"></path><path d="M0 58 Q250 0 500 53 T1000 25" fill="none" stroke="#FFD522" stroke-width="3"></path></svg></div></section>
+</main>
+<div class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[9200] hidden bg-wyellow text-charcoal border-2 border-charcoal shadow-[5px_5px_0_#343536] px-5 py-3 rounded-2xl font-mono text-xs sm:text-sm font-bold" id="toastBanner">Your email draft is ready. Send it from your email application.</div>
+<footer class="bg-charcoal text-cream py-12 sm:py-16">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+<div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-8 pb-8 border-b-2 border-cream/20">
+<a aria-label="Wizzokraft Solutions Home" class="official-footer-logo" href="index.html">
+<img alt="Wizzokraft Solutions" class="h-11 w-auto official-wordmark" src="images/wizzokraft-logo.webp" style="object-fit:contain; width:auto;"/>
+</a>
+<div class="flex flex-wrap gap-x-6 gap-y-2 font-mono text-xs font-bold uppercase text-cream/80">
+<a class="hover:text-wyellow transition-colors" href="services.html">Services</a>
+<a class="hover:text-wyellow transition-colors" href="services.html#skills">Skills</a>
+<a class="hover:text-wyellow transition-colors" href="about.html">Our Story</a>
+<a class="hover:text-wyellow transition-colors" href="about.html#ceo">CEO</a>
+<a class="hover:text-wyellow transition-colors" href="about.html#team">Our Team</a>
+<a class="hover:text-wyellow transition-colors" href="projects.html">Projects</a>
+<a class="hover:text-wyellow transition-colors" href="projects.html#sectors">Sectors</a>
+<a class="hover:text-wyellow transition-colors" href="assessment.html">Entrepreneurial Assessment</a>
+<a class="hover:text-wyellow transition-colors" href="#contact">Let's Talk</a>
+</div>
+<button class="tactile-btn bg-wyellow text-charcoal font-mono text-xs font-bold px-4 py-2.5 rounded-full" data-magnetic="" id="backToTopBtn" type="button">
+          TOP ↑
+        </button>
+</div>
+<div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+<p class="footer-statement font-display font-extrabold text-cream">WE DONT FOLLOW THE BOX WE THINK OUT OF IT</p>
+<p class="font-mono text-xs text-cream/65 shrink-0">
+          © <span id="yearNow"></span> Wizzokraft Solutions, Ahmedabad.
+        </p>
+</div>
+</div>
+</footer>
+<script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Assessment results — Wizzokraft Solutions</title>
+<!-- Private page: no other page links here, search engines are told to skip it,
+     and it shows nothing without the secret code at the end of the private link. -->
+<meta content="noindex, nofollow, noarchive" name="robots"/>
+<meta content="no-referrer" name="referrer"/>
+<meta content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://*.supabase.co; base-uri 'none'; form-action 'none'" http-equiv="Content-Security-Policy"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&amp;family=Space+Mono:wght@400;700&amp;family=Syne:wght@700;800&amp;display=swap" rel="stylesheet"/>
+<link href="css/admin.css" rel="stylesheet"/>
+</head>
+<body>
+<header class="bar"><img alt="Wizzokraft Solutions" src="images/wizzokraft-logo.webp"/><span>Private page</span></header>
+<main>
+<h1>Assessment results</h1>
+<p class="message" id="message" role="status">Loading…</p>
+<div hidden="" id="panel">
+<div aria-label="Choose a test" class="tabs" role="group">
+<button aria-pressed="true" data-test="decision" type="button"><strong>Decision Making Skills</strong><span data-count=""></span></button>
+<button aria-pressed="false" data-test="skills" type="button"><strong>Entrepreneurial Skills</strong><span data-count=""></span></button>
+</div>
+<div id="list"></div>
+<button class="more" hidden="" id="more" type="button">Show more</button>
+</div>
+</main>
+<script src="js/config.js"></script>
+<script src="js/tests.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>
