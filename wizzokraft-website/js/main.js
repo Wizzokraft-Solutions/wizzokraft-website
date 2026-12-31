@@ -392,8 +392,8 @@
         const heroSpiralCaptionText = document.getElementById('heroSpiralCaptionText');
 
         const spiralQuotes = [
-          'THE BOX WAS BROKEN.',
           'WE SEE WHAT OTHERS OVERLOOK.',
+          'THE BOX WAS BROKEN.',
           'QUESTION THE SCRIPT.',
           'LESS CORPORATE NOISE.'
         ];

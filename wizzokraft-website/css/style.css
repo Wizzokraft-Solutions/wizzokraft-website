@@ -331,8 +331,6 @@ main > section > div.max-w-7xl{padding-inline:clamp(24px,4.5vw,72px)}
 #home .quiet-hero-stamp{position:static;transform:none;box-shadow:none;border:0;background:transparent;padding:0;max-width:100%;text-align:center}
 #heroSpiralStage{display:flex;flex-direction:column;gap:14px;aspect-ratio:1;max-width:410px}
 #heroSpiralStage .hero-original{position:absolute;inset:0;width:100%;height:100%;z-index:1}
-#heroSpiralBadge{margin-bottom:auto}
-#heroSpiralCaption{margin-top:auto}
 #heroCanvas{opacity:.18}
 .brand-curves{position:absolute;bottom:0;left:0;width:100%;height:clamp(40px,7vw,105px);pointer-events:none}
 #home .broken-box-word{border-style:solid;border-radius:6px}
@@ -398,6 +396,11 @@ main p{text-wrap:pretty}
 #home .space-y-6 > :not([hidden]) ~ :not([hidden]){margin-top:1.15rem}
 #heroSpiralStage{max-width:400px;margin-inline:auto}
 #heroSpiralStage .hero-original{inset:32px;width:calc(100% - 64px);height:calc(100% - 64px)}
+
+/* Tilted sticker over the bottom of the emblem. Its words change when the emblem is clicked. */
+#heroSpiralCaption{position:absolute;z-index:3;left:50%;bottom:6px;width:92%;min-height:21cqi;display:flex;align-items:center;padding:12px 4.5cqi;background:var(--cream);border:2px solid var(--charcoal);border-radius:16px;box-shadow:5px 5px 0 var(--charcoal);transform:translateX(-50%) rotate(-2.5deg)}
+#heroSpiralStage{container-type:inline-size}
+#heroSpiralCaptionText{font-size:4cqi;line-height:1.5;color:var(--charcoal)}
 
 /* Home emblem: slow continuous turn with a gentle breath. Uses the separate
    rotate/scale properties so the mouse parallax (transform) still works. */
