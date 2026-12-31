@@ -8,112 +8,116 @@
       const remember = (k, v) => { try { sessionStorage.setItem(k, v); } catch (e) {} };
       const recall = (k) => { try { return sessionStorage.getItem(k); } catch (e) { return null; } };
       remember('wk-visited', '1');
-        let audioCtx = null;
-        let ambientNodes = null;
-
-        /* ---------------------------------------------------------------------
-           WEB AUDIO API: WARM LO-FI AMBIENT HARMONIC PAD + CRISP TACTILE SFX
-        --------------------------------------------------------------------- */
-        function ensureAudioCtx() {
-          if (!audioCtx) {
-            const AC = window.AudioContext || window.webkitAudioContext;
-            if (AC) audioCtx = new AC();
-          }
-          if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
-          return audioCtx;
-        }
-
-        function startAmbientPad() {
-          const ctx = ensureAudioCtx();
-          if (!ctx || ambientNodes) return;
-          const master = ctx.createGain();
-          master.gain.setValueAtTime(0.0001, ctx.currentTime);
-          master.gain.exponentialRampToValueAtTime(0.028, ctx.currentTime + 1.2);
-
-          const filter = ctx.createBiquadFilter();
-          filter.type = 'lowpass';
-          filter.frequency.setValueAtTime(520, ctx.currentTime);
-
-          // Warm major-7th lo-fi chord (C3, G3, B3, E4)
-          const freqs = [130.81, 196.0, 246.94, 329.63];
-          const oscs = freqs.map((f, i) => {
-            const osc = ctx.createOscillator();
-            osc.type = i % 2 === 0 ? 'sine' : 'triangle';
-            osc.frequency.setValueAtTime(f, ctx.currentTime);
-            osc.detune.setValueAtTime((i - 1.5) * 4, ctx.currentTime);
-            osc.connect(filter);
-            osc.start();
-            return osc;
-          });
-
-          filter.connect(master);
-          master.connect(ctx.destination);
-          ambientNodes = { master, oscs };
-        }
-
-        function stopAmbientPad() {
-          if (!ambientNodes || !audioCtx) return;
-          const { master, oscs } = ambientNodes;
-          master.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.45);
-          setTimeout(() => {
-            oscs.forEach((o) => { try { o.stop(); } catch (e) {} });
-          }, 500);
-          ambientNodes = null;
-        }
-
-        function playPop(freq, dur, type) {
-          if (!soundOn) return;
-          const ctx = ensureAudioCtx();
-          if (!ctx) return;
-          const osc = ctx.createOscillator();
-          const gain = ctx.createGain();
-          osc.type = type || 'triangle';
-          osc.frequency.setValueAtTime(freq || 520, ctx.currentTime);
-          gain.gain.setValueAtTime(0.055, ctx.currentTime);
-          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + (dur || 0.08));
-          osc.connect(gain);
-          gain.connect(ctx.destination);
-          osc.start();
-          osc.stop(ctx.currentTime + (dur || 0.08));
-        }
-
-        const soundToggleBtn = document.getElementById('soundToggleBtn');
-        const soundToggleMenu = document.getElementById('soundToggleMenu');
-        const soundDot = document.getElementById('soundDot');
-        const soundLabel = document.getElementById('soundLabel');
-
-        function toggleSound() {
-          soundOn = !soundOn;
-        remember('wk-sound', soundOn ? 'on' : 'off');
-          if (soundOn) {
-            startAmbientPad();
-            playPop(640, 0.09, 'sine');
-          } else {
-            stopAmbientPad();
-          }
-          const txt = soundOn ? '\u266A SOUND: ON' : '\u266A SOUND: OFF';
-          if (soundLabel) soundLabel.textContent = txt;
-          if (soundToggleMenu) soundToggleMenu.textContent = txt;
-          if (soundToggleBtn) soundToggleBtn.setAttribute('aria-pressed', String(soundOn));
-          if (soundDot) {
-            soundDot.classList.toggle('bg-wgreen', soundOn);
-            soundDot.classList.toggle('bg-charcoal/40', !soundOn);
-          }
-        }
-        if (soundToggleBtn) soundToggleBtn.addEventListener('click', toggleSound);
-        if (soundToggleMenu) soundToggleMenu.addEventListener('click', toggleSound);
-
-      // Browsers only allow audio after a user gesture, so resume on the first one
-      if (recall('wk-sound') === 'on') {
-        const resumeSound = (e) => {
-          window.removeEventListener('pointerdown', resumeSound);
-          window.removeEventListener('keydown', resumeSound);
-          const onToggle = e.target.closest && e.target.closest('#soundToggleBtn, #soundToggleMenu');
-          if (!soundOn && !onToggle) toggleSound();
-        };
-        window.addEventListener('pointerdown', resumeSound);
-        window.addEventListener('keydown', resumeSound);
-      }
+        /* SOUND OFF FOR NOW. To bring it back: remove the "// " from the start of each line down to "END OF SOUND",
+           delete the empty playPop line below it, and uncomment the two sound buttons in each HTML page. */
+//         let audioCtx = null;
+//         let ambientNodes = null;
+//
+//         /* ---------------------------------------------------------------------
+//            WEB AUDIO API: WARM LO-FI AMBIENT HARMONIC PAD + CRISP TACTILE SFX
+//         --------------------------------------------------------------------- */
+//         function ensureAudioCtx() {
+//           if (!audioCtx) {
+//             const AC = window.AudioContext || window.webkitAudioContext;
+//             if (AC) audioCtx = new AC();
+//           }
+//           if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+//           return audioCtx;
+//         }
+//
+//         function startAmbientPad() {
+//           const ctx = ensureAudioCtx();
+//           if (!ctx || ambientNodes) return;
+//           const master = ctx.createGain();
+//           master.gain.setValueAtTime(0.0001, ctx.currentTime);
+//           master.gain.exponentialRampToValueAtTime(0.028, ctx.currentTime + 1.2);
+//
+//           const filter = ctx.createBiquadFilter();
+//           filter.type = 'lowpass';
+//           filter.frequency.setValueAtTime(520, ctx.currentTime);
+//
+//           // Warm major-7th lo-fi chord (C3, G3, B3, E4)
+//           const freqs = [130.81, 196.0, 246.94, 329.63];
+//           const oscs = freqs.map((f, i) => {
+//             const osc = ctx.createOscillator();
+//             osc.type = i % 2 === 0 ? 'sine' : 'triangle';
+//             osc.frequency.setValueAtTime(f, ctx.currentTime);
+//             osc.detune.setValueAtTime((i - 1.5) * 4, ctx.currentTime);
+//             osc.connect(filter);
+//             osc.start();
+//             return osc;
+//           });
+//
+//           filter.connect(master);
+//           master.connect(ctx.destination);
+//           ambientNodes = { master, oscs };
+//         }
+//
+//         function stopAmbientPad() {
+//           if (!ambientNodes || !audioCtx) return;
+//           const { master, oscs } = ambientNodes;
+//           master.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.45);
+//           setTimeout(() => {
+//             oscs.forEach((o) => { try { o.stop(); } catch (e) {} });
+//           }, 500);
+//           ambientNodes = null;
+//         }
+//
+//         function playPop(freq, dur, type) {
+//           if (!soundOn) return;
+//           const ctx = ensureAudioCtx();
+//           if (!ctx) return;
+//           const osc = ctx.createOscillator();
+//           const gain = ctx.createGain();
+//           osc.type = type || 'triangle';
+//           osc.frequency.setValueAtTime(freq || 520, ctx.currentTime);
+//           gain.gain.setValueAtTime(0.055, ctx.currentTime);
+//           gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + (dur || 0.08));
+//           osc.connect(gain);
+//           gain.connect(ctx.destination);
+//           osc.start();
+//           osc.stop(ctx.currentTime + (dur || 0.08));
+//         }
+//
+//         const soundToggleBtn = document.getElementById('soundToggleBtn');
+//         const soundToggleMenu = document.getElementById('soundToggleMenu');
+//         const soundDot = document.getElementById('soundDot');
+//         const soundLabel = document.getElementById('soundLabel');
+//
+//         function toggleSound() {
+//           soundOn = !soundOn;
+//         remember('wk-sound', soundOn ? 'on' : 'off');
+//           if (soundOn) {
+//             startAmbientPad();
+//             playPop(640, 0.09, 'sine');
+//           } else {
+//             stopAmbientPad();
+//           }
+//           const txt = soundOn ? '\u266A SOUND: ON' : '\u266A SOUND: OFF';
+//           if (soundLabel) soundLabel.textContent = txt;
+//           if (soundToggleMenu) soundToggleMenu.textContent = txt;
+//           if (soundToggleBtn) soundToggleBtn.setAttribute('aria-pressed', String(soundOn));
+//           if (soundDot) {
+//             soundDot.classList.toggle('bg-wgreen', soundOn);
+//             soundDot.classList.toggle('bg-charcoal/40', !soundOn);
+//           }
+//         }
+//         if (soundToggleBtn) soundToggleBtn.addEventListener('click', toggleSound);
+//         if (soundToggleMenu) soundToggleMenu.addEventListener('click', toggleSound);
+//
+//       // Browsers only allow audio after a user gesture, so resume on the first one
+//       if (recall('wk-sound') === 'on') {
+//         const resumeSound = (e) => {
+//           window.removeEventListener('pointerdown', resumeSound);
+//           window.removeEventListener('keydown', resumeSound);
+//           const onToggle = e.target.closest && e.target.closest('#soundToggleBtn, #soundToggleMenu');
+//           if (!soundOn && !onToggle) toggleSound();
+//         };
+//         window.addEventListener('pointerdown', resumeSound);
+//         window.addEventListener('keydown', resumeSound);
+//       }
+        /* END OF SOUND */
+        function playPop() {} // other buttons still call this, so it stays as a silent stand-in
 
         /* ---------------------------------------------------------------------
            MOTION RHYTHM TOGGLE: FLUID vs 8 FPS STOP-MOTION

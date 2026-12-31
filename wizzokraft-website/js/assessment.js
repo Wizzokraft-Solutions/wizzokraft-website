@@ -1,4 +1,4 @@
-/* Assessment page: two boxes -> mobile number (once every 7 days) -> test -> details form -> report by email */
+/* Assessment page: two boxes -> mobile number (once every 7 days) -> timed test -> details form -> report by email */
 (() => {
   const home = document.getElementById('testHome');
   const app = document.getElementById('testApp');
@@ -7,6 +7,7 @@
   const { TESTS, valid, report } = WK_TESTS;
   const STORE = 'wk-tests-v1';
   const TABLE = 'assessment_results';
+  const MINUTES = { decision: 10, skills: 25 }; // time limit for each test (also written on the boxes in assessment.html)
   const base = WK_CONFIG.supabaseUrl.trim().replace(/\/+$/, '');
   const apiKey = WK_CONFIG.supabaseKey.trim();
   const connected = /^https?:\/\/.+/.test(base) && apiKey.length > 20;
@@ -22,7 +23,7 @@
 
   /* Progress is kept in this browser tab only. The mobile number is kept until the result is saved,
      so a refresh doesn't lose it. Name, email and date of birth are never kept here. */
-  const blank = () => ({ i: 0, answers: [], stage: 'mobile', id: newId(), mobile: '', mail: '' });
+  const blank = () => ({ i: 0, answers: [], stage: 'mobile', id: newId(), mobile: '', mail: '', end: 0 }); // end: when the time runs out
   let state = { open: '', decision: blank(), skills: blank() };
   try {
     const saved = JSON.parse(sessionStorage.getItem(STORE));
@@ -31,7 +32,7 @@
         const s = saved[k];
         if (!s || !Array.isArray(s.answers)) continue;
         const done = valid(k, s.answers);
-        state[k] = { ...blank(), ...s, i: Math.max(0, Math.min(TESTS[k].questions.length - 1, s.i | 0)), stage: s.stage === 'result' && done ? 'result' : !s.mobile ? 'mobile' : done ? s.stage : s.stage === 'mobile' ? 'mobile' : 'test' };
+        state[k] = { ...blank(), ...s, i: Math.min(TESTS[k].questions.length - 1, s.answers.concat(null).findIndex((v) => v == null)), stage: s.stage === 'result' && done ? 'result' : !s.mobile ? 'mobile' : s.stage === 'timeup' ? 'timeup' : done ? s.stage : s.stage === 'mobile' ? 'mobile' : 'test' };
       }
       state.open = saved.open;
     }
@@ -40,7 +41,15 @@
   const cur = () => state[state.open];
   const answered = (k) => state[k].answers.filter((v) => v != null).length;
 
+  // The clock starts at the first statement and keeps running if the page is refreshed or left
+  function checkTime(k) {
+    const s = state[k];
+    if (s.stage === 'test' && s.end && Date.now() >= s.end) s.stage = 'timeup';
+    return s.stage === 'timeup';
+  }
+
   function show(focus = true) {
+    if (state.open) checkTime(state.open);
     save();
     const t = TESTS[state.open];
     home.hidden = !!t;
@@ -49,6 +58,7 @@
     else if (cur().stage === 'result') renderReport();
     else if (cur().stage === 'mobile') renderMobile();
     else if (cur().stage === 'details') renderDetails();
+    else if (cur().stage === 'timeup') renderTimeUp();
     else renderQuestion();
     if (!focus) return;
     const target = t ? app : home;
@@ -61,7 +71,7 @@
     home.querySelectorAll('[data-test]').forEach((box) => {
       const k = box.dataset.test, n = answered(k), total = TESTS[k].questions.length;
       box.querySelector('[data-label]').textContent =
-        state[k].mail === 'sent' ? 'Report sent' : state[k].stage === 'result' || n === total ? 'Get your report' : n ? `Continue (${n} of ${total})` : 'Start the test';
+        checkTime(k) ? 'Time’s up: start again' : state[k].mail === 'sent' ? 'Report sent' : state[k].stage === 'result' || n === total ? 'Get your report' : n ? `Continue (${n} of ${total})` : 'Start the test';
     });
   }
   home.querySelectorAll('[data-test]').forEach((box) => box.addEventListener('click', () => { state.open = box.dataset.test; show(); }));
@@ -70,39 +80,62 @@
   const wireTop = () => app.querySelector('[data-back]').addEventListener('click', () => { state.open = ''; show(); });
 
   /* ------------------------------------------------------------ Questions */
+  const clock = (ms) => { const sec = Math.max(0, Math.ceil(ms / 1000)); return `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}`; };
+  function tick() {
+    if (!state.open || cur().stage !== 'test') return;
+    if (checkTime(state.open)) { show(); return; }
+    const left = cur().end - Date.now(), el = app.querySelector('.test-timer');
+    if (!el) return;
+    el.querySelector('span').textContent = clock(left);
+    if (left <= 60000 && !el.classList.contains('low')) {
+      el.classList.add('low');
+      app.querySelector('[data-warn]').textContent = 'Less than 1 minute left.';
+    }
+  }
+  setInterval(tick, 500);
+
   function renderQuestion() {
-    const t = TESTS[state.open], s = cur(), total = t.questions.length, n = answered(state.open);
+    const key = state.open, t = TESTS[key], s = cur(), total = t.questions.length, n = answered(key);
+    if (!s.end) { s.end = Date.now() + MINUTES[key] * 60000; save(); }
+    const left = s.end - Date.now();
     app.innerHTML = `${topBar()}
-      <div class="test-meta"><span>Statement ${s.i + 1} of ${total}</span><span>${Math.round((n / total) * 100)}% done</span></div>
+      <div class="test-meta"><span>Statement ${s.i + 1} of ${total}</span><span class="test-timer${left <= 60000 ? ' low' : ''}" role="timer">Time left <span>${clock(left)}</span></span></div>
       <div class="test-meter" role="progressbar" aria-label="Test progress" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="${n}"><span style="width:${(n / total) * 100}%"></span></div>
       <div class="test-panel">
         <h2 class="test-question" id="testQuestion" tabindex="-1" data-focus>${esc(t.questions[s.i])}</h2>
         <div class="test-options cols-${t.options.length}" role="group" aria-labelledby="testQuestion">
-          ${t.options.map((o, x) => `<button type="button" class="test-option" data-x="${x}" aria-pressed="${s.answers[s.i] === o.value}"><strong>${esc(o.label)}</strong>${o.hint ? `<span>${esc(o.hint)}</span>` : ''}</button>`).join('')}
+          ${t.options.map((o, x) => `<button type="button" class="test-option" data-x="${x}" aria-pressed="false"><strong>${esc(o.label)}</strong>${o.hint ? `<span>${esc(o.hint)}</span>` : ''}</button>`).join('')}
         </div>
       </div>
       <div class="test-actions">
-        <button type="button" class="test-btn secondary" data-prev ${s.i === 0 ? 'disabled' : ''}>← Previous</button>
-        ${s.answers[s.i] != null ? `<button type="button" class="test-btn secondary" data-next>${s.i === total - 1 ? 'Finish' : 'Next'} →</button>` : ''}
-        <p>Choose what is usually true for you. There are no right or wrong answers.</p>
+        <p>Choose what is usually true for you. There are no right or wrong answers. You can’t go back to a statement once you’ve answered it.</p>
+        <p class="test-warn" role="status" data-warn></p>
       </div>`;
     wireTop();
-    const forward = () => {
-      if (s.i < total - 1) s.i++;
-      else s.stage = 'details';
-      show();
-    };
     let locked = false;
     app.querySelectorAll('[data-x]').forEach((b) => b.addEventListener('click', () => {
       if (locked) return;
+      if (checkTime(key)) { show(); return; }
       locked = true;
       s.answers[s.i] = t.options[+b.dataset.x].value;
       app.querySelectorAll('[data-x]').forEach((o) => o.setAttribute('aria-pressed', o === b));
+      if (s.i < total - 1) s.i++;
+      else s.stage = 'details';
       save();
-      setTimeout(forward, 220); // long enough to see the choice register
+      setTimeout(() => { if (state.open === key && cur() === s) show(); }, 220); // long enough to see the choice register
     }));
-    app.querySelector('[data-prev]').addEventListener('click', () => { if (!locked && s.i > 0) { s.i--; show(); } });
-    app.querySelector('[data-next]')?.addEventListener('click', () => { if (!locked) forward(); });
+  }
+
+  function renderTimeUp() {
+    const s = cur(), key = state.open;
+    app.innerHTML = `${topBar()}
+      <div class="test-panel">
+        <h2 class="test-heading" tabindex="-1" data-focus>Time’s up.</h2>
+        <p>You answered ${answered(key)} of ${TESTS[key].questions.length} statements in ${MINUTES[key]} minutes. We need all of them to work out your report, so please start again. This try doesn’t count towards your 7-day limit.</p>
+        <div class="test-actions"><button type="button" class="test-btn" data-restart>Start again →</button></div>
+      </div>`;
+    wireTop();
+    app.querySelector('[data-restart]').addEventListener('click', () => { state[key] = { ...blank(), mobile: s.mobile, stage: 'test' }; show(); });
   }
 
   /* ------------------------------------------------------------ Mobile number: one try per test every 7 days */
@@ -115,6 +148,7 @@
       <div class="test-panel">
         <h2 class="test-heading" tabindex="-1" data-focus>${n ? 'Change your mobile number.' : 'First, your mobile number.'}</h2>
         <p>You can get one report for each test every 7 days with the same number.</p>
+        ${n ? '' : `<p>You’ll have <strong>${MINUTES[key]} minutes</strong> for ${total} statements. The time starts when you press the button, and you can’t go back to a statement once you’ve answered it.</p>`}
         <form id="mobileForm" novalidate>
           <div class="test-fields">${field('mobile', 'Mobile number', 'type="tel" autocomplete="tel" maxlength="20" inputmode="tel"')}</div>
           <div class="test-actions"><button type="submit" class="test-btn">${n ? 'Continue' : 'Start the test'} →</button></div>
@@ -184,7 +218,6 @@
           <p class="test-error" id="e-consent" hidden></p>
           <div class="test-actions">
             <button type="submit" class="test-btn">Email me my report →</button>
-            <button type="button" class="test-btn secondary" data-review>← Change my answers</button>
           </div>
           <p class="test-error" id="e-form" role="alert" hidden></p>
         </form>
@@ -201,7 +234,6 @@
     const check = (name) => setError(name, name === 'consent' ? (form.elements.consent.checked ? '' : 'Please tick this box to continue.') : RULES[name](form.elements[name].value.trim()));
     form.addEventListener('change', (e) => { if (e.target.getAttribute('aria-invalid') === 'true') check(e.target.name); });
     app.querySelector('[data-number]').addEventListener('click', () => { s.stage = 'mobile'; show(); });
-    form.querySelector('[data-review]').addEventListener('click', () => { s.stage = 'test'; s.i = 0; show(); });
 
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
@@ -266,7 +298,7 @@
   // It never sends the same report twice, so asking again is safe.
   async function emailReport(id) {
     for (let i = 0; i < 6; i++) {
-      const res = await fetch(`${base}/functions/v1/email-report`, { method: 'POST', headers: headers(), body: JSON.stringify({ id }), keepalive: true, signal: AbortSignal.timeout(45000) });
+      const res = await fetch(`${base}/functions/v1/clever-service`, { method: 'POST', headers: headers(), body: JSON.stringify({ id }), keepalive: true, signal: AbortSignal.timeout(45000) });
       if (res.ok) return 'sent';
       if (res.status === 409) { await pause(4000); continue; } // still being sent by an earlier request
       const text = (await res.text()).slice(0, 300);

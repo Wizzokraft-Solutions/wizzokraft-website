@@ -290,10 +290,10 @@ const WK_TESTS = (() => {
         { value: 1, label: 'False' }
       ],
       report: decision,
-      credit: 'Based on Scott & Bruce (1995), Decision-Making Style, and Sasha Grutzek (2014), What Kind of Decision Maker Are You?, My Learning Solutions.'
+      credit: ''
     },
     skills: {
-      title: 'Entrepreneurial Skill Test',
+      title: 'Entrepreneurial Skills',
       questions: SKILL_QUESTIONS,
       options: [{ value: 'A', label: 'Agree' }, { value: 'D', label: 'Disagree' }],
       report: skills,
