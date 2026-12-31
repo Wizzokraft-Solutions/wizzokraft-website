@@ -398,8 +398,9 @@ main p{text-wrap:pretty}
 #heroSpiralStage .hero-original{inset:32px;width:calc(100% - 64px);height:calc(100% - 64px)}
 
 /* Tilted sticker over the bottom of the emblem. Its words change when the emblem is clicked. */
-#heroSpiralCaption{position:absolute;z-index:3;left:50%;bottom:6px;width:92%;min-height:21cqi;display:flex;align-items:center;padding:12px 4.5cqi;background:var(--cream);border:2px solid var(--charcoal);border-radius:16px;box-shadow:5px 5px 0 var(--charcoal);transform:translateX(-50%) rotate(-2.5deg)}
+#heroSpiralCaption{position:absolute;z-index:3;left:50%;bottom:-8cqi;width:92%;min-height:21cqi;display:flex;align-items:center;padding:12px 4.5cqi;background:var(--cream);border:2px solid var(--charcoal);border-radius:16px;box-shadow:5px 5px 0 var(--charcoal);transform:translateX(-50%) rotate(-2.5deg)}
 #heroSpiralStage{container-type:inline-size}
+@media(max-width:1023px){#heroSpiralStage{margin-bottom:18px}}
 #heroSpiralCaptionText{font-size:4cqi;line-height:1.5;color:var(--charcoal)}
 
 /* Home emblem: slow continuous turn with a gentle breath. Uses the separate
