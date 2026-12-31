@@ -406,6 +406,10 @@ main p{text-wrap:pretty}
 #heroSpiralSvg{animation:emblemTurn 16s linear infinite,emblemBreathe 6s ease-in-out infinite}
 body.mode-8fps #heroSpiralSvg{animation-timing-function:steps(64),steps(12)}
 
+/* Number blocks: the figures shrink with their box, so "200,000" always fits */
+.stat-row{container-type:inline-size}
+@media(min-width:640px){.stat-row .text-4xl{font-size:clamp(1rem,3.3cqi,2.25rem);line-height:2.5rem}}
+
 /* Team profiles: same layout as the founder section */
 .team-person + .team-person{margin-top:clamp(64px,8vw,112px)}
 .team-person > h3{margin-bottom:clamp(22px,2.4vw,32px)}

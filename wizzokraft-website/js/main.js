@@ -725,16 +725,16 @@
             const el = entry.target;
             const target = parseInt(el.getAttribute('data-target'), 10) || 0;
             if (prefersReduced) {
-              el.textContent = target.toLocaleString('en-IN');
+              el.textContent = target.toLocaleString('en-US');
               odoObs.unobserve(el);
               return;
             }
             const start = performance.now();
             const dur = 1150;
             function step(now) {
-              const p = Math.min(1, (now - start) / dur);
+              const p = Math.max(0, Math.min(1, (now - start) / dur));
               const eased = 1 - Math.pow(1 - p, 3);
-              el.textContent = Math.round(target * eased).toLocaleString('en-IN');
+              el.textContent = Math.round(target * eased).toLocaleString('en-US');
               if (p < 1) requestAnimationFrame(step);
             }
             requestAnimationFrame(step);
