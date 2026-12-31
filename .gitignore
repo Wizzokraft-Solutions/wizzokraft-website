@@ -6,3 +6,6 @@
 !/wizzokraft-website/
 .env*
 *.log
+
+# Sends visitors from the short GitHub Pages link to the website folder
+!/index.html
