@@ -816,7 +816,7 @@
             const service = document.getElementById('inqService').value;
             const budget = document.getElementById('inqBudget').value;
             const body = `Name: ${name}\nEmail: ${email}\nService: ${service}\nEngagement: ${budget}\n\n${brief}`;
-            window.location.href = 'mailto:wizzokrafts@gmail.com?subject=' + encodeURIComponent('Wizzokraft website enquiry') + '&body=' + encodeURIComponent(body);
+            window.location.href = 'mailto:samrendra@wizzokraft.com?subject=' + encodeURIComponent('Wizzokraft website enquiry') + '&body=' + encodeURIComponent(body);
           if (inqSuccess) {
             inqSuccess.classList.remove('hidden');
             inqSuccess.scrollIntoView({ block: 'nearest' });
