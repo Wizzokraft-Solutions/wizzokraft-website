@@ -793,6 +793,44 @@
         /* ---------------------------------------------------------------------
            12. TRIONN INQUIRY FORM + OPTIONAL VISUAL SLOT
         --------------------------------------------------------------------- */
+        // Phones open their email app. Computers often have none set up, so they get a choice that always works.
+        const openEmail = (link) => {
+          if (window.matchMedia('(hover: none) and (pointer: coarse)').matches) { window.location.href = link; return; }
+          const url = new URL(link);
+          const to = decodeURIComponent(url.pathname);
+          const part = (name) => decodeURIComponent((url.search.match(new RegExp('[?&]' + name + '=([^&]*)')) || [])[1] || '');
+          const subject = part('subject'), message = part('body');
+          let box = document.getElementById('emailChoice');
+          if (!box) {
+            box = document.createElement('dialog');
+            box.id = 'emailChoice';
+            box.setAttribute('aria-labelledby', 'emailChoiceTitle');
+            box.innerHTML = '<h2 id="emailChoiceTitle">Your email is ready</h2><p>Choose how to send it to <strong></strong></p>' +
+              '<a data-way="gmail" target="_blank" rel="noopener noreferrer">Open in Gmail</a><a data-way="app">Open my email app</a>' +
+              '<button data-way="copy" type="button">Copy the message</button><button data-way="close" type="button">Close</button>';
+            document.body.appendChild(box);
+            box.addEventListener('click', (e) => { if (e.target === box || e.target.dataset.way === 'close') box.close(); });
+          }
+          box.querySelector('strong').textContent = to;
+          box.querySelector('[data-way="gmail"]').href = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(to) + '&su=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(message);
+          box.querySelector('[data-way="app"]').href = link;
+          const copy = box.querySelector('[data-way="copy"]');
+          copy.textContent = 'Copy the message';
+          copy.onclick = async () => {
+            try {
+              await navigator.clipboard.writeText('To: ' + to + '\nSubject: ' + subject + '\n\n' + message.replace(/\r/g, ''));
+              copy.textContent = 'Copied! Paste it into an email';
+            } catch (err) { copy.textContent = 'Could not copy. Please write to the address above'; }
+          };
+          if (!box.open) box.showModal();
+        };
+        document.addEventListener('click', (e) => {
+          const link = e.target.closest && e.target.closest('a[href^="mailto:"]');
+          if (!link || link.closest('#emailChoice')) return;
+          e.preventDefault();
+          openEmail(link.href);
+        });
+
         const trionnInquiryForm = document.getElementById('trionnInquiryForm');
         const inqError = document.getElementById('inqError');
         const inqSuccess = document.getElementById('inqSuccess');
@@ -815,8 +853,8 @@
             if (inqError) inqError.classList.add('hidden');
             const service = document.getElementById('inqService').value;
             const budget = document.getElementById('inqBudget').value;
-            const body = `Name: ${name}\nEmail: ${email}\nService: ${service}\nEngagement: ${budget}\n\n${brief}`;
-            window.location.href = 'mailto:samrendra@wizzokraft.com?subject=' + encodeURIComponent('Wizzokraft website enquiry') + '&body=' + encodeURIComponent(body);
+            const body = `Name: ${name}\nEmail: ${email}\nService: ${service || 'Not selected'}\nEngagement: ${budget || 'Not selected'}\n\n${brief}`.replace(/\r?\n/g, '\r\n');
+            openEmail('mailto:samrendra@wizzokraft.com?subject=' + encodeURIComponent('Wizzokraft website enquiry') + '&body=' + encodeURIComponent(body));
           if (inqSuccess) {
             inqSuccess.classList.remove('hidden');
             inqSuccess.scrollIntoView({ block: 'nearest' });

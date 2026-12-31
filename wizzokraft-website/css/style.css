@@ -524,3 +524,15 @@ main > #assessment:not(#home):not(#marqueeSection){padding-top:clamp(36px,3.6vw,
   .even-services > * > div:first-child{display:contents}
   .even-skills > *{grid-row:span 2}
 }
+
+/* Email choice box (computers only) */
+#emailChoice{margin:auto;width:min(92vw,420px);padding:28px;background:var(--cream);color:var(--charcoal);border:2px solid var(--charcoal);border-radius:24px;box-shadow:6px 6px 0 var(--charcoal)}
+#emailChoice,#emailChoice *{cursor:auto!important}
+#emailChoice a,#emailChoice button{cursor:pointer!important}
+#emailChoice::backdrop{background:rgba(52,53,54,.6)}
+#emailChoice h2{font-family:Syne,sans-serif;font-weight:800;font-size:1.5rem;line-height:1.2}
+#emailChoice p{margin:8px 0 18px;overflow-wrap:anywhere}
+#emailChoice a,#emailChoice button{display:block;width:100%;margin-top:10px;padding:13px 16px;text-align:center;font-weight:700;background:#fff;border:2px solid var(--charcoal);border-radius:14px}
+#emailChoice [data-way="gmail"]{background:#FFD522}
+#emailChoice a:hover,#emailChoice button:hover{background:#7FAD3D}
+#emailChoice [data-way="close"]{margin-bottom:0;background:none;border-color:transparent;text-decoration:underline}
